@@ -17,6 +17,8 @@
 
     <nav class="tabs" aria-label="Apartados de comparación">
       <button class="tab-btn activa" data-vista="fichas">Fichas</button>
+      <button class="tab-btn" data-vista="rapidos">⚡ Rápidos</button>
+      <button class="tab-btn" data-vista="comparador">⚖️ Lado a lado (<span id="contadorComparar">0</span>)</button>
       <button class="tab-btn" data-vista="resumen">Resumen Total</button>
       <button class="tab-btn" data-vista="precios">Precios</button>
       <button class="tab-btn" data-vista="tamanos">Tamaños</button>
@@ -37,6 +39,8 @@
 
     <div class="menu-secciones">
       <button class="activa" data-vista="fichas">📋 Fichas visuales</button>
+      <button data-vista="rapidos">⚡ Filtros rápidos</button>
+      <button data-vista="comparador">⚖️ Comparador lado a lado</button>
       <button data-vista="resumen">📊 Tabla resumen total</button>
       <button data-vista="precios">💶 Comparar precios y costes</button>
       <button data-vista="tamanos">📦 Comparar tamaños</button>
@@ -93,7 +97,10 @@
 
   <main class="contenido" id="contenido">
     <div class="barra-herramientas" id="barraOrden">
-      <span id="contadorResultados" class="contador">Mostrando 16 modelos</span>
+      <div class="barra-izq">
+        <span id="contadorResultados" class="contador">Mostrando 16 modelos</span>
+        <span id="resumenSeleccionBarra" class="seleccion-mini">0/3 seleccionados para comparar</span>
+      </div>
       <div class="controles-orden">
         <select id="criterioOrden" onchange="renderizar()">
           <option value="n">Orden de lista (#)</option>
@@ -108,6 +115,50 @@
     </div>
 
     <section id="vista-fichas" class="grid"></section>
+
+    <section id="vista-rapidos" class="panel-rapidos oculto">
+      <div class="cabecera-seccion">
+        <div>
+          <h2>⚡ Filtros rápidos</h2>
+          <p>Activa uno o varios accesos directos de un clic y mira abajo los modelos que encajan.</p>
+        </div>
+        <button class="btn-secundario" onclick="limpiarFiltrosRapidos()">Limpiar filtros rápidos</button>
+      </div>
+
+      <div class="chips-rapidos">
+        <button class="filtro-rapido-btn" id="btnRapidoAuto" onclick="toggleFiltroRapido('soloAutomaticos')">
+          ⚙️ Solo automáticos
+        </button>
+        <button class="filtro-rapido-btn" id="btnRapidoMaletero" onclick="toggleFiltroRapido('maleteroGrande')">
+          📦 Maletero grande (+480 L)
+        </button>
+        <button class="filtro-rapido-btn" id="btnRapidoEco" onclick="toggleFiltroRapido('soloEco')">
+          🌿 Etiqueta ECO
+        </button>
+        <button class="filtro-rapido-btn" id="btnRapidoPrecio" onclick="toggleFiltroRapido('bajoPresupuesto')">
+          💶 Hasta 28.000 €
+        </button>
+        <button class="filtro-rapido-btn" id="btnRapidoFavs" onclick="toggleFiltroRapido('soloFavoritos')">
+          ★ Solo favoritos
+        </button>
+      </div>
+
+      <div id="contadorRapidos" class="contador-rapidos">Mostrando modelos...</div>
+      <div id="grid-rapidos" class="grid"></div>
+    </section>
+
+    <section id="vista-comparador" class="panel-comparador oculto">
+      <div class="cabecera-seccion">
+        <div>
+          <h2>⚖️ Comparador lado a lado</h2>
+          <p>Selecciona hasta 3 coches desde las fichas, la pestaña «Rápidos» o aquí abajo para enfrentarlos directamente.</p>
+        </div>
+        <button class="btn-secundario" onclick="limpiarSeleccionComparar()">Vaciar selección</button>
+      </div>
+
+      <div id="selectorChipsComparar" class="selector-chips-comparar"></div>
+      <div id="contenedor-comparador" class="tabla-wrap"></div>
+    </section>
 
     <section id="vista-resumen" class="oculto">
       <p class="ayuda-tabla">💡 Haz clic en el encabezado de cualquier columna para ordenar de mayor a menor o de menor a mayor.</p>
@@ -124,31 +175,15 @@
       <div class="controles-3d">
         <div>
           <h2>🧊 Explorador 3D / 360°</h2>
-          <p>Selecciona un coche para rotar o acercar su modelo 3D (.glb) o abrir su vista 360° externa.</p>
+          <p>Selecciona un coche para ver su modelo 3D / vista 360°.</p>
         </div>
         <div class="selectores-3d">
           <select id="selectorCoche3D" onchange="actualizar3D()"></select>
-          <input type="text" id="urlGlbCustom" placeholder="Opcional: URL o ruta a archivo .glb" onchange="actualizar3D()">
         </div>
       </div>
 
       <div class="visor-3d-layout">
-        <div class="visor-box">
-          <model-viewer
-            id="visorModelo"
-            src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-            alt="Vista 3D interactiva"
-            auto-rotate
-            camera-controls
-            shadow-intensity="1"
-            environment-image="neutral"
-            style="width: 100%; height: 420px; background: #0f172a; border-radius: 12px;">
-          </model-viewer>
-          <div class="pie-3d">
-            <span>🖱️ Arrastra para rotar · 🔍 Rueda/pellizco para zoom</span>
-            <span id="etiquetaSegmento3D" class="badge">SUV · 5 plazas</span>
-          </div>
-        </div>
+        <div class="visor-box" id="contenedorVisor3D"></div>
 
         <div class="ficha-lateral-3d" id="infoCoche3D"></div>
       </div>
@@ -227,10 +262,6 @@
         <div class="campo">
           <label>Enlace vista 360° (opcional)</label>
           <input type="url" id="nuevoUrl360" placeholder="https://3dmodels.org/es/360-view/?id=...">
-        </div>
-        <div class="campo">
-          <label>URL o ruta modelo .glb (opcional)</label>
-          <input type="text" id="nuevoGlb" placeholder="modelos/coche.glb o https://...">
         </div>
         <div class="campo full">
           <label>Costes extra (contado, seguro, mantenimiento)</label>
