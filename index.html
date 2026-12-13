@@ -24,7 +24,12 @@
       <button class="tab-btn" data-vista="tamanos">Tamaños</button>
       <button class="tab-btn" data-vista="gasto">Gasto</button>
       <button class="tab-btn" data-vista="vista3d">3D / 360°</button>
+      <button class="tab-btn" data-vista="proximamente">🔮 Próximamente (<span id="contadorProximos">0</span>)</button>
     </nav>
+
+    <button class="btn-tema" id="btnTemaTop" onclick="alternarTema()" aria-label="Cambiar entre modo claro y modo oscuro">
+      🌙 Modo morado oscuro
+    </button>
   </header>
 
   <div class="backdrop" id="backdrop"></div>
@@ -33,6 +38,18 @@
     <div class="sidebar-header">
       <h2>Panel de Control</h2>
       <button class="btn-cerrar" id="btnCerrar" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <div class="campo">
+      <label>Apariencia visual</label>
+      <div class="selector-tema-panel">
+        <button type="button" class="opcion-tema activa" id="btnTemaClaro" onclick="establecerTema('claro')">
+          🌸 Claro (Rosa suave)
+        </button>
+        <button type="button" class="opcion-tema" id="btnTemaOscuro" onclick="establecerTema('oscuro')">
+          🔮 Oscuro (Morado)
+        </button>
+      </div>
     </div>
 
     <button class="btn-primario" id="btnAbrirModal">+ Añadir nuevo coche</button>
@@ -46,6 +63,7 @@
       <button data-vista="tamanos">📦 Comparar tamaños</button>
       <button data-vista="gasto">⛽ Comparar gasto y etiqueta</button>
       <button data-vista="vista3d">🧊 Inspección 3D / 360°</button>
+      <button data-vista="proximamente">🔮 Modelos próximamente</button>
     </div>
 
     <div class="campo">
@@ -99,7 +117,6 @@
     <div class="barra-herramientas" id="barraOrden">
       <div class="barra-izq">
         <span id="contadorResultados" class="contador">Mostrando 16 modelos</span>
-        <span id="resumenSeleccionBarra" class="seleccion-mini">0/3 seleccionados para comparar</span>
       </div>
       <div class="controles-orden">
         <select id="criterioOrden" onchange="renderizar()">
@@ -126,8 +143,8 @@
       </div>
 
       <div class="chips-rapidos">
-        <button class="filtro-rapido-btn" id="btnRapidoAuto" onclick="toggleFiltroRapido('soloAutomaticos')">
-          ⚙️ Solo automáticos
+        <button class="filtro-rapido-btn" id="btnRapidoManual" onclick="toggleFiltroRapido('soloManual')">
+          🖐️ Solo manual
         </button>
         <button class="filtro-rapido-btn" id="btnRapidoMaletero" onclick="toggleFiltroRapido('maleteroGrande')">
           📦 Maletero grande (+480 L)
@@ -187,6 +204,29 @@
 
         <div class="ficha-lateral-3d" id="infoCoche3D"></div>
       </div>
+    </section>
+
+    <section id="vista-proximamente" class="panel-proximamente oculto">
+      <div class="cabecera-seccion">
+        <div>
+          <h2>🔮 ¿Qué modelos quieres ver próximamente?</h2>
+          <p>Anota aquí los modelos que te gustaría incorporar más adelante. Quedan guardados en esta página para añadirlos cuando quieras.</p>
+        </div>
+      </div>
+
+      <form id="formProximamente" class="form-proximamente">
+        <div class="campo">
+          <label for="proxModelo">Modelo de coche *</label>
+          <input type="text" id="proxModelo" required placeholder="Ej. Hyundai Tucson, Kia Niro, Dacia Bigster...">
+        </div>
+        <div class="campo">
+          <label for="proxNota">Nota o detalle a revisar (opcional)</label>
+          <input type="text" id="proxNota" placeholder="Ej. Versión híbrida, maletero, precio...">
+        </div>
+        <button type="submit" class="btn-primario">+ Registrar modelo</button>
+      </form>
+
+      <div id="listaProximamente" class="lista-proximamente"></div>
     </section>
   </main>
 
