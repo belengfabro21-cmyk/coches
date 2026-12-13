@@ -1,18 +1,17 @@
-const STORAGE_KEY = "comparador_coches_v2";
+const STORAGE_KEY = "comparador_coches_v3";
 const IMAGEN_RESPALDO = "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80";
-
-const MODELOS_3D_SEGMENTO = {
-  "SUV Urbano": "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
-  "SUV Compacto": "https://modelviewer.dev/shared-assets/models/RobotExpressive.glb",
-  "SUV Familiar": "https://modelviewer.dev/shared-assets/models/Horse.glb",
-  "Familiar / Compacto": "https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb"
-};
 
 let coches = cargarCoches();
 let vistaActual = "fichas";
 let ordenDescendente = true;
 let columnaResumen = "precioNum";
 let resumenDescendente = false;
+
+// Estado de la panorámica 360°
+let angulo360 = 0;
+let zoom360 = 1.15;
+let arrastrando360 = false;
+let inicioX360 = 0;
 
 function cargarCoches() {
   try {
@@ -149,7 +148,7 @@ function renderizar() {
       <div class="card-img-wrap">
         <img src="${c.imagen || IMAGEN_RESPALDO}" alt="${c.nombre}" onerror="this.src='${IMAGEN_RESPALDO}'">
         <div class="card-badges-top">
-          <span class="badge badge-dark">#${c.n} · ${c.segmento || "SUV"}</span>
+          <span class="badge badge-dark">#${c.n} · 5 plazas</span>
           <span class="badge">${c.etiqueta}</span>
         </div>
       </div>
@@ -176,7 +175,7 @@ function renderizar() {
 
         <div class="card-footer">
           <a class="btn-link" href="${c.urlOficial || '#'}" target="_blank" rel="noopener noreferrer">Web oficial ↗</a>
-          <button class="btn-3d-mini" onclick="abrirEn3D(${c.n})">Ver 3D</button>
+          <button class="btn-3d-mini" onclick="abrirEn3D(${c.n})">Vista 360°</button>
         </div>
       </div>
     </article>
@@ -212,7 +211,7 @@ function renderizar() {
       <thead>
         <tr>
           <th>Modelo</th>
-          <th>Segmento</th>
+          <th>Tipo / Plazas</th>
           <th>Capacidad maletero</th>
           <th>Uso ideal</th>
         </tr>
@@ -221,7 +220,7 @@ function renderizar() {
         ${ordenados.map(c => `
           <tr>
             <td><strong>${c.nombre}</strong></td>
-            <td>${c.segmento || "-"}</td>
+            <td>${c.segmento || "-"} · 5 plazas</td>
             <td>${c.maleteroTexto}</td>
             <td>${c.usoIdeal}</td>
           </tr>
@@ -295,6 +294,7 @@ function renderizarResumen(lista) {
   `;
 }
 
+// Vista 360° interactiva (panorámica con arrastre + zoom + datos de visión 360°)
 function poblarSelector3D() {
   const sel = document.getElementById("selectorCoche3D");
   if (!sel) return;
@@ -311,30 +311,92 @@ function abrirEn3D(numCoche) {
   actualizar3D();
 }
 
+function aplicarTransform360() {
+  const img = document.getElementById("img360");
+  if (!img) return;
+  const despX = Math.sin((angulo360 * Math.PI) / 180) * 18;
+  img.style.transform = `scale(${zoom360}) translateX(${despX}%) rotateY(${angulo360 * 0.25}deg)`;
+  const badgeAng = document.getElementById("etiquetaSegmento3D");
+  if (badgeAng) badgeAng.textContent = `Ángulo: ${Math.round(((angulo360 % 360) + 360) % 360)}° · Zoom ${zoom360.toFixed(2)}x`;
+}
+
+function girar360(delta) {
+  angulo360 += delta;
+  aplicarTransform360();
+}
+
+function cambiarZoom360(delta) {
+  zoom360 = Math.min(2.2, Math.max(1, +(zoom360 + delta).toFixed(2)));
+  aplicarTransform360();
+}
+
 function actualizar3D() {
   const num = parseInt(document.getElementById("selectorCoche3D").value, 10) || coches[0]?.n;
   const coche = coches.find(c => c.n === num) || coches[0];
   if (!coche) return;
 
-  const visor = document.getElementById("visorModelo");
-  const urlCustom = document.getElementById("urlGlbCustom").value.trim();
-  const src3d = urlCustom || MODELOS_3D_SEGMENTO[coche.segmento] || MODELOS_3D_SEGMENTO["SUV Compacto"];
+  angulo360 = 0;
+  zoom360 = 1.15;
 
-  visor.setAttribute("src", src3d);
-  document.getElementById("etiquetaSegmento3D").textContent = coche.segmento || "SUV";
+  const visorBox = document.querySelector(".visor-box");
+  if (visorBox) {
+    visorBox.innerHTML = `
+      <div id="escena360" style="position:relative; width:100%; height:400px; overflow:hidden; border-radius:12px; background:#0f172a; cursor:grab; user-select:none; touch-action:none;">
+        <img id="img360" src="${coche.imagen || IMAGEN_RESPALDO}" alt="${coche.nombre}" onerror="this.src='${IMAGEN_RESPALDO}'"
+          style="width:100%; height:100%; object-fit:cover; transition:transform 0.12s ease-out; pointer-events:none;">
+      </div>
+      <div class="pie-3d" style="gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-secundario" onclick="girar360(-30)">⟲ Girar izq.</button>
+          <button type="button" class="btn-secundario" onclick="girar360(30)">Girar der. ⟳</button>
+          <button type="button" class="btn-secundario" onclick="cambiarZoom360(0.15)">＋ Zoom</button>
+          <button type="button" class="btn-secundario" onclick="cambiarZoom360(-0.15)">－ Zoom</button>
+          <button type="button" class="btn-secundario" onclick="actualizar3D()">Reiniciar</button>
+        </div>
+        <span id="etiquetaSegmento3D" class="badge">Ángulo: 0° · Zoom 1.15x</span>
+      </div>
+    `;
+
+    const escena = document.getElementById("escena360");
+    escena.addEventListener("pointerdown", (e) => {
+      arrastrando360 = true;
+      inicioX360 = e.clientX;
+      escena.style.cursor = "grabbing";
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!arrastrando360) return;
+      const dx = e.clientX - inicioX360;
+      inicioX360 = e.clientX;
+      angulo360 += dx * 0.6;
+      aplicarTransform360();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!arrastrando360) return;
+      arrastrando360 = false;
+      const esc = document.getElementById("escena360");
+      if (esc) esc.style.cursor = "grab";
+    });
+    escena.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      cambiarZoom360(e.deltaY < 0 ? 0.1 : -0.1);
+    }, { passive: false });
+
+    aplicarTransform360();
+  }
 
   document.getElementById("infoCoche3D").innerHTML = `
     <h3>${coche.nombre}</h3>
     <div class="precio">${coche.precioTexto}</div>
+    <p><strong>Visión 360° / Aparcamiento:</strong> ${coche.vision360 || "Consultar en ficha oficial"}</p>
+    <p><strong>Plazas y carrocería:</strong> 5 plazas · ${coche.segmento}</p>
     <p><strong>Maletero:</strong> ${coche.maleteroTexto}</p>
     <p><strong>Consumo:</strong> ${coche.consumoTexto}</p>
-    <p><strong>Cambio:</strong> ${coche.cambio} · <strong>Etiqueta:</strong> ${coche.etiqueta}</p>
-    <p><strong>Uso ideal:</strong> ${coche.usoIdeal}</p>
+    <p><strong>Cambio:</strong> ${coche.cambio} · <strong>Etiqueta:</strong> ${c.etiqueta}</p>
     <div class="pros-contras">
       <div class="pro"><strong>✔ Pros:</strong> ${coche.pros}</div>
       <div class="contra"><strong>✘ Contras:</strong> ${coche.contras}</div>
     </div>
-    <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Abrir configurador oficial ↗</a>
+    <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver en web oficial ↗</a>
   `;
 }
 
@@ -364,6 +426,7 @@ document.getElementById("formNuevoCoche").addEventListener("submit", (e) => {
     cambio: document.getElementById("nuevoCambio").value,
     usoIdeal: document.getElementById("nuevoUso").value,
     segmento: document.getElementById("nuevoSegmento").value,
+    vision360: "Consultar cámara/sensores en ficha oficial",
     imagen: document.getElementById("nuevoImagen").value.trim() || IMAGEN_RESPALDO,
     urlOficial: document.getElementById("nuevoUrl").value.trim() || "#",
     costesExtra: document.getElementById("nuevoCostes").value.trim() || "Consultar condiciones",
@@ -390,7 +453,7 @@ document.getElementById("btnExportar").addEventListener("click", async () => {
 });
 
 document.getElementById("btnReset").addEventListener("click", () => {
-  if (confirm("¿Seguro que quieres borrar los coches añadidos localmente y volver a los 14 iniciales?")) {
+  if (confirm("¿Seguro que quieres borrar los coches añadidos localmente y volver a la lista inicial?")) {
     localStorage.removeItem(STORAGE_KEY);
     coches = typeof COCHES_INICIALES !== "undefined" ? [...COCHES_INICIALES] : [];
     renderizar();
