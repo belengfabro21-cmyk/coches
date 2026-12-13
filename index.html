@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparador de Coches — 5 Plazas (Hasta 35.000 €)</title>
+  <title>AYUDAR A LOS PAPAS — Comparador de Coches</title>
   <link rel="stylesheet" href="estilos.css">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div class="topbar-izq">
       <button class="btn-menu" id="btnToggle" aria-label="Abrir o cerrar panel">☰</button>
-      <h1>🚗 Comparador de Coches</h1>
+      <h1>🚗 AYUDAR A LOS PAPAS</h1>
     </div>
 
     <nav class="tabs" aria-label="Apartados de comparación">
@@ -206,27 +206,46 @@
       </div>
     </section>
 
-    <section id="vista-proximamente" class="panel-proximamente oculto">
+    <section id="vista-proximamente" class="panel-proximos oculto">
       <div class="cabecera-seccion">
         <div>
-          <h2>🔮 ¿Qué modelos quieres ver próximamente?</h2>
-          <p>Anota aquí los modelos que te gustaría incorporar más adelante. Quedan guardados en esta página para añadirlos cuando quieras.</p>
+          <h2>🔮 Modelos que queréis ver próximamente</h2>
+          <p>Apunta aquí los coches que queráis revisar más adelante. Quedan guardados en esta página y puedes añadirlos al comparador cuando quieras.</p>
         </div>
       </div>
 
-      <form id="formProximamente" class="form-proximamente">
+      <form id="formProximoModelo" class="form-proximo-grid">
         <div class="campo">
-          <label for="proxModelo">Modelo de coche *</label>
-          <input type="text" id="proxModelo" required placeholder="Ej. Hyundai Tucson, Kia Niro, Dacia Bigster...">
+          <label for="proxNombre">Nombre del modelo *</label>
+          <input type="text" id="proxNombre" required placeholder="Ej. Kia Sportage Híbrido">
         </div>
         <div class="campo">
-          <label for="proxNota">Nota o detalle a revisar (opcional)</label>
-          <input type="text" id="proxNota" placeholder="Ej. Versión híbrida, maletero, precio...">
+          <label for="proxSegmento">Segmento</label>
+          <select id="proxSegmento">
+            <option value="SUV Compacto">SUV Compacto</option>
+            <option value="SUV Urbano">SUV Urbano</option>
+            <option value="SUV Familiar">SUV Familiar</option>
+            <option value="Familiar / Compacto">Familiar / Compacto</option>
+          </select>
         </div>
-        <button type="submit" class="btn-primario">+ Registrar modelo</button>
+        <div class="campo">
+          <label for="proxPrecio">Precio estimado (opcional)</label>
+          <input type="text" id="proxPrecio" placeholder="Ej. Desde ~30.500 €">
+        </div>
+        <div class="campo">
+          <label for="proxEnlace">Enlace de referencia (opcional)</label>
+          <input type="url" id="proxEnlace" placeholder="https://...">
+        </div>
+        <div class="campo full">
+          <label for="proxNota">Motivo o nota para recordar</label>
+          <input type="text" id="proxNota" placeholder="Ej. Revisar maletero y plazas traseras para 5 personas">
+        </div>
+        <div class="modal-acciones full">
+          <button type="submit" class="btn-primario">Registrar modelo próximo</button>
+        </div>
       </form>
 
-      <div id="listaProximamente" class="lista-proximamente"></div>
+      <div id="listaProximos" class="grid-proximos"></div>
     </section>
   </main>
 
