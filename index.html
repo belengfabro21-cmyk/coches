@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparador de Coches — Guía Completa</title>
+  <title>Comparador de Coches — 5 Plazas (Hasta 35.000 €)</title>
   <link rel="stylesheet" href="estilos.css">
-  <!-- Librería oficial de Google para visores 3D interactivos -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
@@ -22,7 +21,7 @@
       <button class="tab-btn" data-vista="precios">Precios</button>
       <button class="tab-btn" data-vista="tamanos">Tamaños</button>
       <button class="tab-btn" data-vista="gasto">Gasto</button>
-      <button class="tab-btn" data-vista="vista3d">Vista 3D</button>
+      <button class="tab-btn" data-vista="vista3d">3D / 360°</button>
     </nav>
   </header>
 
@@ -42,7 +41,7 @@
       <button data-vista="precios">💶 Comparar precios y costes</button>
       <button data-vista="tamanos">📦 Comparar tamaños</button>
       <button data-vista="gasto">⛽ Comparar gasto y etiqueta</button>
-      <button data-vista="vista3d">🧊 Inspección en 3D</button>
+      <button data-vista="vista3d">🧊 Inspección 3D / 360°</button>
     </div>
 
     <div class="campo">
@@ -83,7 +82,7 @@
 
     <div class="campo">
       <label for="precioMax">Precio máximo conocido (€)</label>
-      <input type="number" id="precioMax" placeholder="Ej. 30000" oninput="renderizar()">
+      <input type="number" id="precioMax" placeholder="Ej. 35000" oninput="renderizar()">
     </div>
 
     <div class="acciones-datos">
@@ -94,7 +93,7 @@
 
   <main class="contenido" id="contenido">
     <div class="barra-herramientas" id="barraOrden">
-      <span id="contadorResultados" class="contador">Mostrando 14 modelos</span>
+      <span id="contadorResultados" class="contador">Mostrando 16 modelos</span>
       <div class="controles-orden">
         <select id="criterioOrden" onchange="renderizar()">
           <option value="n">Orden de lista (#)</option>
@@ -108,34 +107,28 @@
       </div>
     </div>
 
-    <!-- 1. Fichas visuales -->
     <section id="vista-fichas" class="grid"></section>
 
-    <!-- 2. Tabla Resumen Total ordenable por columnas -->
     <section id="vista-resumen" class="oculto">
       <p class="ayuda-tabla">💡 Haz clic en el encabezado de cualquier columna para ordenar de mayor a menor o de menor a mayor.</p>
       <div class="tabla-wrap" id="contenedor-resumen"></div>
     </section>
 
-    <!-- 3. Precios y costes extra -->
     <section id="vista-precios" class="tabla-wrap oculto"></section>
 
-    <!-- 4. Tamaños -->
     <section id="vista-tamanos" class="tabla-wrap oculto"></section>
 
-    <!-- 5. Gasto -->
     <section id="vista-gasto" class="tabla-wrap oculto"></section>
 
-    <!-- 6. Visor 3D -->
     <section id="vista-vista3d" class="panel-3d oculto">
       <div class="controles-3d">
         <div>
-          <h2>🧊 Explorador 3D de Carrocería y Proporciones</h2>
-          <p>Selecciona un modelo para inspeccionar una representación 3D interactiva según su segmento (arrastra para girar 360°, usa la rueda o pellizca para hacer zoom).</p>
+          <h2>🧊 Explorador 3D / 360°</h2>
+          <p>Selecciona un coche para rotar o acercar su modelo 3D (.glb) o abrir su vista 360° externa.</p>
         </div>
         <div class="selectores-3d">
           <select id="selectorCoche3D" onchange="actualizar3D()"></select>
-          <input type="text" id="urlGlbCustom" placeholder="Opcional: URL directa a archivo .glb" onchange="actualizar3D()">
+          <input type="text" id="urlGlbCustom" placeholder="Opcional: URL o ruta a archivo .glb" onchange="actualizar3D()">
         </div>
       </div>
 
@@ -153,7 +146,7 @@
           </model-viewer>
           <div class="pie-3d">
             <span>🖱️ Arrastra para rotar · 🔍 Rueda/pellizco para zoom</span>
-            <span id="etiquetaSegmento3D" class="badge">SUV Compacto</span>
+            <span id="etiquetaSegmento3D" class="badge">SUV · 5 plazas</span>
           </div>
         </div>
 
@@ -162,7 +155,6 @@
     </section>
   </main>
 
-  <!-- Modal para añadir coche -->
   <div class="modal-fondo oculto" id="modalAgregar">
     <div class="modal-caja">
       <div class="modal-header">
@@ -172,23 +164,23 @@
       <form id="formNuevoCoche" class="form-grid">
         <div class="campo">
           <label>Nombre del modelo *</label>
-          <input type="text" id="nuevoNombre" required placeholder="Ej. Kia Niro HEV">
+          <input type="text" id="nuevoNombre" required placeholder="Ej. Kia Sportage">
         </div>
         <div class="campo">
           <label>Precio numérico (€) (opcional)</label>
-          <input type="number" id="nuevoPrecioNum" placeholder="Ej. 28500">
+          <input type="number" id="nuevoPrecioNum" placeholder="Ej. 29800">
         </div>
         <div class="campo">
           <label>Texto de precio *</label>
-          <input type="text" id="nuevoPrecioTexto" required placeholder="Ej. Desde 28.500 €">
+          <input type="text" id="nuevoPrecioTexto" required placeholder="Ej. Desde 29.800 €">
         </div>
         <div class="campo">
           <label>Maletero en litros (número) *</label>
-          <input type="number" id="nuevoMaleteroNum" required placeholder="Ej. 451">
+          <input type="number" id="nuevoMaleteroNum" required placeholder="Ej. 587">
         </div>
         <div class="campo">
           <label>Consumo medio (L/100 km, número)</label>
-          <input type="number" step="0.1" id="nuevoConsumoNum" placeholder="Ej. 4.4">
+          <input type="number" step="0.1" id="nuevoConsumoNum" placeholder="Ej. 5.6">
         </div>
         <div class="campo">
           <label>Etiqueta DGT</label>
@@ -216,7 +208,7 @@
           </select>
         </div>
         <div class="campo">
-          <label>Segmento 3D</label>
+          <label>Segmento</label>
           <select id="nuevoSegmento">
             <option value="SUV Urbano">SUV Urbano</option>
             <option value="SUV Compacto">SUV Compacto</option>
@@ -232,17 +224,25 @@
           <label>Enlace web oficial (opcional)</label>
           <input type="url" id="nuevoUrl" placeholder="https://www.marca.es/...">
         </div>
+        <div class="campo">
+          <label>Enlace vista 360° (opcional)</label>
+          <input type="url" id="nuevoUrl360" placeholder="https://3dmodels.org/es/360-view/?id=...">
+        </div>
+        <div class="campo">
+          <label>URL o ruta modelo .glb (opcional)</label>
+          <input type="text" id="nuevoGlb" placeholder="modelos/coche.glb o https://...">
+        </div>
         <div class="campo full">
           <label>Costes extra (contado, seguro, mantenimiento)</label>
-          <input type="text" id="nuevoCostes" placeholder="Ej. +1.800 € al contado; mantenimiento híbrido económico">
+          <input type="text" id="nuevoCostes" placeholder="Ej. Diferencia contado/financiado; mantenimiento">
         </div>
         <div class="campo full">
           <label>Pros (puntos fuertes)</label>
-          <input type="text" id="nuevoPros" placeholder="Ej. Muy bajo consumo, cómodo al entrar">
+          <input type="text" id="nuevoPros" placeholder="Ej. 5 plazas cómodas, buen maletero">
         </div>
         <div class="campo full">
           <label>Contras (puntos flojos)</label>
-          <input type="text" id="nuevoContras" placeholder="Ej. Maletero justo para viajes largos">
+          <input type="text" id="nuevoContras" placeholder="Ej. Revisa acabado para etiqueta ECO">
         </div>
 
         <div class="modal-acciones full">
