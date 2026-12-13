@@ -3,243 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparador de Coches — Datos Verificados</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --panel: #ffffff;
-      --texto: #1f2937;
-      --suave: #4b5563;
-      --acento: #2563eb;
-      --borde: #e5e7eb;
-      --ancho-panel: 300px;
-    }
-
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--texto);
-      overflow-x: hidden;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--borde);
-      padding: 12px 18px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-izq {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-menu {
-      border: 1px solid var(--borde);
-      background: var(--panel);
-      color: var(--texto);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .topbar h1 { font-size: 18px; margin: 0; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--borde);
-      background: #f9fafb;
-      color: var(--texto);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.activa {
-      background: var(--acento);
-      color: #fff;
-      border-color: var(--acento);
-    }
-
-    .backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.45);
-      z-index: 30;
-    }
-
-    .backdrop.activo { display: block; }
-
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--ancho-panel);
-      height: 100vh;
-      background: var(--panel);
-      border-right: 1px solid var(--borde);
-      padding: 20px;
-      z-index: 40;
-      transform: translateX(-100%);
-      transition: transform 0.25s ease;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .sidebar.abierto { transform: translateX(0); }
-
-    .sidebar-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--borde);
-      padding-bottom: 12px;
-    }
-
-    .sidebar-header h2 { font-size: 16px; margin: 0; }
-
-    .btn-cerrar {
-      border: none;
-      background: transparent;
-      font-size: 20px;
-      cursor: pointer;
-      color: var(--suave);
-    }
-
-    .campo {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .campo label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--suave);
-    }
-
-    .campo input,
-    .campo select {
-      padding: 9px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
-    }
-
-    .menu-secciones {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      border-top: 1px solid var(--borde);
-      padding-top: 14px;
-    }
-
-    .menu-secciones button {
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: #f9fafb;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .menu-secciones button.activa {
-      background: #eff6ff;
-      color: var(--acento);
-      border-color: #bfdbfe;
-    }
-
-    .contenido {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 22px 18px 40px;
-      transition: margin-left 0.25s ease;
-    }
-
-    @media (min-width: 900px) {
-      .contenido.desplazado { margin-left: var(--ancho-panel); }
-      .backdrop.activo { display: none; }
-    }
-
-    .aviso {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--panel);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .num { font-size: 12px; font-weight: 700; color: var(--suave); }
-    .card h3 { margin: 0; font-size: 18px; }
-    .precio { font-size: 20px; font-weight: 800; color: var(--acento); }
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
-    }
-    .meta { font-size: 14px; color: var(--suave); line-height: 1.5; }
-    .fuente { font-size: 12px; color: #6b7280; margin-top: auto; padding-top: 6px; }
-
-    .tabla-wrap {
-      background: var(--panel);
-      border-radius: 12px;
-      overflow-x: auto;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--borde); text-align: left; white-space: nowrap; }
-    th { background: #f9fafb; font-weight: 700; color: var(--suave); }
-    .oculto { display: none; }
-  </style>
+  <title>Comparador de Coches — Guía Completa</title>
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Librería oficial de Google para visores 3D interactivos -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -251,9 +18,11 @@
 
     <nav class="tabs" aria-label="Apartados de comparación">
       <button class="tab-btn activa" data-vista="fichas">Fichas</button>
+      <button class="tab-btn" data-vista="resumen">Resumen Total</button>
       <button class="tab-btn" data-vista="precios">Precios</button>
       <button class="tab-btn" data-vista="tamanos">Tamaños</button>
       <button class="tab-btn" data-vista="gasto">Gasto</button>
+      <button class="tab-btn" data-vista="vista3d">Vista 3D</button>
     </nav>
   </header>
 
@@ -261,15 +30,19 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <h2>Filtros y apartados</h2>
+      <h2>Panel de Control</h2>
       <button class="btn-cerrar" id="btnCerrar" aria-label="Cerrar panel">✕</button>
     </div>
 
+    <button class="btn-primario" id="btnAbrirModal">+ Añadir nuevo coche</button>
+
     <div class="menu-secciones">
-      <button class="activa" data-vista="fichas">📋 Todas las fichas</button>
-      <button data-vista="precios">💶 Comparar precios</button>
-      <button data-vista="tamanos">📦 Comparar tamaños (maletero)</button>
+      <button class="activa" data-vista="fichas">📋 Fichas visuales</button>
+      <button data-vista="resumen">📊 Tabla resumen total</button>
+      <button data-vista="precios">💶 Comparar precios y costes</button>
+      <button data-vista="tamanos">📦 Comparar tamaños</button>
       <button data-vista="gasto">⛽ Comparar gasto y etiqueta</button>
+      <button data-vista="vista3d">🧊 Inspección en 3D</button>
     </div>
 
     <div class="campo">
@@ -278,12 +51,33 @@
     </div>
 
     <div class="campo">
-      <label for="filtroEtiqueta">Etiqueta / Tipo</label>
+      <label for="filtroEtiqueta">Etiqueta DGT</label>
       <select id="filtroEtiqueta" onchange="renderizar()">
         <option value="todas">Todas</option>
         <option value="ECO">ECO</option>
-        <option value="ECO / Híbrido">ECO / Híbrido</option>
-        <option value="Según versión">Según versión</option>
+        <option value="CERO">CERO</option>
+        <option value="C">C</option>
+        <option value="Según versión">Según versión (C / ECO)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="filtroCambio">Tipo de cambio</label>
+      <select id="filtroCambio" onchange="renderizar()">
+        <option value="todos">Todos</option>
+        <option value="Automático">Automático</option>
+        <option value="Manual / Automático">Manual / Automático</option>
+        <option value="Manual">Manual</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="filtroUso">Uso ideal</label>
+      <select id="filtroUso" onchange="renderizar()">
+        <option value="todos">Todos</option>
+        <option value="Ciudad / Mixto">Ciudad / Mixto</option>
+        <option value="Mixto / Carretera">Mixto / Carretera</option>
+        <option value="Familiar / Viajes">Familiar / Viajes</option>
       </select>
     </div>
 
@@ -291,312 +85,175 @@
       <label for="precioMax">Precio máximo conocido (€)</label>
       <input type="number" id="precioMax" placeholder="Ej. 30000" oninput="renderizar()">
     </div>
+
+    <div class="acciones-datos">
+      <button class="btn-secundario" id="btnExportar">Copiar lista JSON</button>
+      <button class="btn-peligro" id="btnReset">Restaurar lista inicial</button>
+    </div>
   </aside>
 
   <main class="contenido" id="contenido">
-    <div class="aviso">
-      <strong>Verificación de datos:</strong> Los datos de consumo y maletero proceden de fichas oficiales de las marcas en España y fuentes especializadas consultadas. Los precios oficiales en automoción varían según promociones, financiación, motor y acabado; donde no había un precio único oficial confirmado en la ficha consultada, se indica revisar en la web oficial o concesionario.
+    <div class="barra-herramientas" id="barraOrden">
+      <span id="contadorResultados" class="contador">Mostrando 14 modelos</span>
+      <div class="controles-orden">
+        <select id="criterioOrden" onchange="renderizar()">
+          <option value="n">Orden de lista (#)</option>
+          <option value="precioNum">Precio</option>
+          <option value="maleteroNum">Maletero (L)</option>
+          <option value="consumoNum">Consumo (L/100 km)</option>
+        </select>
+        <button class="btn-orden" id="btnDireccionOrden" onclick="alternarDireccion()">
+          ⬇ Mayor a menor
+        </button>
+      </div>
     </div>
 
+    <!-- 1. Fichas visuales -->
     <section id="vista-fichas" class="grid"></section>
+
+    <!-- 2. Tabla Resumen Total ordenable por columnas -->
+    <section id="vista-resumen" class="oculto">
+      <p class="ayuda-tabla">💡 Haz clic en el encabezado de cualquier columna para ordenar de mayor a menor o de menor a mayor.</p>
+      <div class="tabla-wrap" id="contenedor-resumen"></div>
+    </section>
+
+    <!-- 3. Precios y costes extra -->
     <section id="vista-precios" class="tabla-wrap oculto"></section>
+
+    <!-- 4. Tamaños -->
     <section id="vista-tamanos" class="tabla-wrap oculto"></section>
+
+    <!-- 5. Gasto -->
     <section id="vista-gasto" class="tabla-wrap oculto"></section>
+
+    <!-- 6. Visor 3D -->
+    <section id="vista-vista3d" class="panel-3d oculto">
+      <div class="controles-3d">
+        <div>
+          <h2>🧊 Explorador 3D de Carrocería y Proporciones</h2>
+          <p>Selecciona un modelo para inspeccionar una representación 3D interactiva según su segmento (arrastra para girar 360°, usa la rueda o pellizca para hacer zoom).</p>
+        </div>
+        <div class="selectores-3d">
+          <select id="selectorCoche3D" onchange="actualizar3D()"></select>
+          <input type="text" id="urlGlbCustom" placeholder="Opcional: URL directa a archivo .glb" onchange="actualizar3D()">
+        </div>
+      </div>
+
+      <div class="visor-3d-layout">
+        <div class="visor-box">
+          <model-viewer
+            id="visorModelo"
+            src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+            alt="Vista 3D interactiva"
+            auto-rotate
+            camera-controls
+            shadow-intensity="1"
+            environment-image="neutral"
+            style="width: 100%; height: 420px; background: #0f172a; border-radius: 12px;">
+          </model-viewer>
+          <div class="pie-3d">
+            <span>🖱️ Arrastra para rotar · 🔍 Rueda/pellizco para zoom</span>
+            <span id="etiquetaSegmento3D" class="badge">SUV Compacto</span>
+          </div>
+        </div>
+
+        <div class="ficha-lateral-3d" id="infoCoche3D"></div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const coches = [
-      {
-        n: 1,
-        nombre: "Mitsubishi ASX",
-        precioNum: 22450,
-        precioTexto: "Desde 22.450 € (según versión)",
-        maleteroTexto: "422–536 L (hasta 1.575 L máx.)",
-        maleteroNum: 422,
-        etiqueta: "Según versión",
-        consumoTexto: "5,7 L/100 km WLTP (combinado)",
-        fuente: "mitsubishi-motors.es"
-      },
-      {
-        n: 2,
-        nombre: "Nissan Juke",
-        precioNum: 20725,
-        precioTexto: "Desde 20.725 € financiado / 22.225 € contado (1.0 DIG-T)",
-        maleteroTexto: "422 L (hasta 1.305 L plegado)",
-        maleteroNum: 422,
-        etiqueta: "Según versión",
-        consumoTexto: "4,7 L/100 km (Hybrid) / 5,8 L/100 km (1.0 DIG-T)",
-        fuente: "nissan.es"
-      },
-      {
-        n: 3,
-        nombre: "Suzuki Vitara",
-        precioNum: null,
-        precioTexto: "Consultar en web oficial / concesionario",
-        maleteroTexto: "Maletero verificado en ficha oficial",
-        maleteroNum: 0,
-        etiqueta: "ECO",
-        consumoTexto: "Etiqueta ECO (consumo según versión en ficha)",
-        fuente: "auto.suzuki.es"
-      },
-      {
-        n: 4,
-        nombre: "KGM Torres",
-        precioNum: 24600,
-        precioTexto: "Desde ~24.600 €–24.850 € (promociones)",
-        maleteroTexto: "Hasta 839 L (según versión)",
-        maleteroNum: 839,
-        etiqueta: "Según versión",
-        consumoTexto: "5,9–6,0 L/100 km (HEV) / 8,1–9,1 L/100 km (gasolina)",
-        fuente: "KGM / ficha de gama"
-      },
-      {
-        n: 5,
-        nombre: "Mazda CX-30",
-        precioNum: 25770,
-        precioTexto: "Desde 25.770 € financiado / 27.170 € contado (según promo)",
-        maleteroTexto: "430 L VDA (hasta 1.406 L)",
-        maleteroNum: 430,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "6,0 L/100 km WLTP combinado (5,6–6,9 según versión)",
-        fuente: "mazda.es"
-      },
-      {
-        n: 6,
-        nombre: "Mitsubishi Grandis",
-        precioNum: 26450,
-        precioTexto: "Desde 26.450 € (versión base en web oficial)",
-        maleteroTexto: "576 L (hasta 708 L MHEV / 492–624 L HEV)",
-        maleteroNum: 576,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "Consultar ficha por motorización (MHEV / HEV)",
-        fuente: "mitsubishi-motors.es"
-      },
-      {
-        n: 7,
-        nombre: "Suzuki S-Cross",
-        precioNum: null,
-        precioTexto: "Consultar en web oficial / concesionario",
-        maleteroTexto: "430 L (hasta 1.230 L)",
-        maleteroNum: 430,
-        etiqueta: "ECO",
-        consumoTexto: "Etiqueta ECO (híbrido sin enchufes)",
-        fuente: "auto.suzuki.es"
-      },
-      {
-        n: 8,
-        nombre: "Toyota Yaris Cross",
-        precioNum: null,
-        precioTexto: "Consultar configurador / oferta oficial",
-        maleteroTexto: "397 L",
-        maleteroNum: 397,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "4,4–5,1 L/100 km WLTP combinado",
-        fuente: "toyota.es"
-      },
-      {
-        n: 9,
-        nombre: "Toyota Corolla TS (Familiar)",
-        precioNum: 27450,
-        precioTexto: "Desde 27.450 € (web oficial)",
-        maleteroTexto: "Hasta 596 L (hasta 1.606 L plegado)",
-        maleteroNum: 596,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "4,5–4,8 L/100 km WLTP combinado",
-        fuente: "toyota.es"
-      },
-      {
-        n: 10,
-        nombre: "Honda Jazz Crosstar",
-        precioNum: null,
-        precioTexto: "Consultar en web oficial / concesionario",
-        maleteroTexto: "304 L (hasta 1.205 L con Magic Seats)",
-        maleteroNum: 304,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "4,8 L/100 km (e:HEV)",
-        fuente: "honda.es"
-      },
-      {
-        n: 11,
-        nombre: "Nissan Qashqai",
-        precioNum: 25850,
-        precioTexto: "Desde 25.850 € financiado / 27.350 € contado (mHEV)",
-        maleteroTexto: "Hasta 504 L (varía según versión)",
-        maleteroNum: 504,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "Desde 4,3 L/100 km (e-POWER) / 6,3 L/100 km (mHEV)",
-        fuente: "nissan.es"
-      },
-      {
-        n: 12,
-        nombre: "Toyota C-HR",
-        precioNum: 29200,
-        precioTexto: "Desde 29.200 € financiado / 31.725 € contado (Hybrid 140 Advance)",
-        maleteroTexto: "388 L (Hybrid 140)",
-        maleteroNum: 388,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "4,7–4,9 L/100 km (Hybrid 140) / 2,1–2,4 L/100 km (Plug-in)",
-        fuente: "toyota.es"
-      },
-      {
-        n: 13,
-        nombre: "Honda HR-V e:HEV",
-        precioNum: 30300,
-        precioTexto: "Desde 30.300 € (Elegance, PVP 35.360 €)",
-        maleteroTexto: "319 L VDA (hasta 1.289 L plegado)",
-        maleteroNum: 319,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "5,4 L/100 km WLTP combinado",
-        fuente: "honda.es"
-      },
-      {
-        n: 14,
-        nombre: "Mazda CX-5",
-        precioNum: 29995,
-        precioTexto: "Desde 29.995 € (web oficial)",
-        maleteroTexto: "583–2.019 L (volumen de carga)",
-        maleteroNum: 583,
-        etiqueta: "ECO / Híbrido",
-        consumoTexto: "Híbrido ligero (consultar ficha por versión)",
-        fuente: "mazda.es"
-      }
-    ];
+  <!-- Modal para añadir coche -->
+  <div class="modal-fondo oculto" id="modalAgregar">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <h2>Añadir coche al comparador</h2>
+        <button class="btn-cerrar" id="btnCerrarModal">✕</button>
+      </div>
+      <form id="formNuevoCoche" class="form-grid">
+        <div class="campo">
+          <label>Nombre del modelo *</label>
+          <input type="text" id="nuevoNombre" required placeholder="Ej. Kia Niro HEV">
+        </div>
+        <div class="campo">
+          <label>Precio numérico (€) (opcional)</label>
+          <input type="number" id="nuevoPrecioNum" placeholder="Ej. 28500">
+        </div>
+        <div class="campo">
+          <label>Texto de precio *</label>
+          <input type="text" id="nuevoPrecioTexto" required placeholder="Ej. Desde 28.500 €">
+        </div>
+        <div class="campo">
+          <label>Maletero en litros (número) *</label>
+          <input type="number" id="nuevoMaleteroNum" required placeholder="Ej. 451">
+        </div>
+        <div class="campo">
+          <label>Consumo medio (L/100 km, número)</label>
+          <input type="number" step="0.1" id="nuevoConsumoNum" placeholder="Ej. 4.4">
+        </div>
+        <div class="campo">
+          <label>Etiqueta DGT</label>
+          <select id="nuevoEtiqueta">
+            <option value="ECO">ECO</option>
+            <option value="CERO">CERO</option>
+            <option value="C">C</option>
+            <option value="Según versión">Según versión</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Tipo de cambio</label>
+          <select id="nuevoCambio">
+            <option value="Automático">Automático</option>
+            <option value="Manual / Automático">Manual / Automático</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Uso ideal</label>
+          <select id="nuevoUso">
+            <option value="Ciudad / Mixto">Ciudad / Mixto</option>
+            <option value="Mixto / Carretera">Mixto / Carretera</option>
+            <option value="Familiar / Viajes">Familiar / Viajes</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Segmento 3D</label>
+          <select id="nuevoSegmento">
+            <option value="SUV Urbano">SUV Urbano</option>
+            <option value="SUV Compacto">SUV Compacto</option>
+            <option value="SUV Familiar">SUV Familiar</option>
+            <option value="Familiar / Compacto">Familiar / Compacto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>URL de imagen (opcional)</label>
+          <input type="url" id="nuevoImagen" placeholder="https://...">
+        </div>
+        <div class="campo">
+          <label>Enlace web oficial (opcional)</label>
+          <input type="url" id="nuevoUrl" placeholder="https://www.marca.es/...">
+        </div>
+        <div class="campo full">
+          <label>Costes extra (contado, seguro, mantenimiento)</label>
+          <input type="text" id="nuevoCostes" placeholder="Ej. +1.800 € al contado; mantenimiento híbrido económico">
+        </div>
+        <div class="campo full">
+          <label>Pros (puntos fuertes)</label>
+          <input type="text" id="nuevoPros" placeholder="Ej. Muy bajo consumo, cómodo al entrar">
+        </div>
+        <div class="campo full">
+          <label>Contras (puntos flojos)</label>
+          <input type="text" id="nuevoContras" placeholder="Ej. Maletero justo para viajes largos">
+        </div>
 
-    let vistaActual = "fichas";
-    const sidebar = document.getElementById("sidebar");
-    const backdrop = document.getElementById("backdrop");
-    const contenido = document.getElementById("contenido");
+        <div class="modal-acciones full">
+          <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+          <button type="submit" class="btn-primario">Guardar coche</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function togglePanel(forzar) {
-      const abrir = typeof forzar === "boolean" ? forzar : !sidebar.classList.contains("abierto");
-      sidebar.classList.toggle("abierto", abrir);
-      backdrop.classList.toggle("activo", abrir);
-      contenido.classList.toggle("desplazado", abrir);
-    }
-
-    document.getElementById("btnToggle").addEventListener("click", () => togglePanel());
-    document.getElementById("btnCerrar").addEventListener("click", () => togglePanel(false));
-    backdrop.addEventListener("click", () => togglePanel(false));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") togglePanel(false); });
-
-    function cambiarVista(nuevaVista) {
-      vistaActual = nuevaVista;
-      ["fichas", "precios", "tamanos", "gasto"].forEach(s => {
-        document.getElementById("vista-" + s).classList.toggle("oculto", s !== nuevaVista);
-      });
-      document.querySelectorAll("[data-vista]").forEach(btn => {
-        btn.classList.toggle("activa", btn.dataset.vista === nuevaVista);
-      });
-      renderizar();
-    }
-
-    document.querySelectorAll("[data-vista]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        cambiarVista(btn.dataset.vista);
-        if (window.innerWidth < 900) togglePanel(false);
-      });
-    });
-
-    function obtenerFiltrados() {
-      const texto = document.getElementById("buscarModelo").value.trim().toLowerCase();
-      const etiq = document.getElementById("filtroEtiqueta").value;
-      const max = parseFloat(document.getElementById("precioMax").value);
-      const tieneMax = !Number.isNaN(max) && max > 0;
-
-      return coches.filter(c => {
-        const coincideNombre = c.nombre.toLowerCase().includes(texto);
-        const coincideEtiq = (etiq === "todas" || c.etiqueta === etiq);
-        const coincidePrecio = !tieneMax || (typeof c.precioNum === "number" && c.precioNum <= max);
-        return coincideNombre && coincideEtiq && coincidePrecio;
-      });
-    }
-
-    function renderizar() {
-      const lista = obtenerFiltrados();
-
-      document.getElementById("vista-fichas").innerHTML = lista.map(c => `
-        <article class="card">
-          <span class="num">#${c.n}</span>
-          <h3>${c.nombre}</h3>
-          <div class="precio">${c.precioTexto}</div>
-          <span class="badge">${c.etiqueta}</span>
-          <div class="meta">
-            <strong>Maletero:</strong> ${c.maleteroTexto}<br>
-            <strong>Gasto / consumo:</strong> ${c.consumoTexto}
-          </div>
-          <div class="fuente">Fuente: ${c.fuente}</div>
-        </article>
-      `).join("") || "<p>No hay modelos que coincidan con los filtros.</p>";
-
-      const porPrecio = [...lista].sort((a, b) => (a.precioNum ?? Infinity) - (b.precioNum ?? Infinity));
-      document.getElementById("vista-precios").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Modelo</th>
-              <th>Precio de referencia</th>
-              <th>Fuente</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${porPrecio.map(c => `
-              <tr>
-                <td><strong>${c.nombre}</strong></td>
-                <td>${c.precioTexto}</td>
-                <td>${c.fuente}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-
-      const porTamano = [...lista].sort((a, b) => (b.maleteroNum || 0) - (a.maleteroNum || 0));
-      document.getElementById("vista-tamanos").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Modelo</th>
-              <th>Maletero</th>
-              <th>Fuente</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${porTamano.map(c => `
-              <tr>
-                <td><strong>${c.nombre}</strong></td>
-                <td>${c.maleteroTexto}</td>
-                <td>${c.fuente}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-
-      document.getElementById("vista-gasto").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Modelo</th>
-              <th>Clasificación / Etiqueta</th>
-              <th>Consumo / Gasto</th>
-              <th>Fuente</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${lista.map(c => `
-              <tr>
-                <td><strong>${c.nombre}</strong></td>
-                <td>${c.etiqueta}</td>
-                <td>${c.consumoTexto}</td>
-                <td>${c.fuente}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    renderizar();
-  </script>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
