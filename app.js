@@ -1,9 +1,12 @@
-const STORAGE_KEY = "comparador_coches_v7";
+const STORAGE_KEY = "comparador_coches_v8";
 const FAVS_KEY = "comparador_coches_favs_v1";
+const TEMA_KEY = "comparador_coches_tema_v1";
+const PROXIMOS_KEY = "comparador_coches_proximos_v1";
 const IMAGEN_RESPALDO = "";
 
 let coches = cargarCoches();
 let favoritos = cargarFavoritos();
+let proximos = cargarProximos();
 let desplegados = [];
 let seleccionadosComparar = [];
 let vistaActual = "fichas";
@@ -12,7 +15,7 @@ let columnaResumen = "precioNum";
 let resumenDescendente = false;
 
 const filtrosRapidos = {
-  soloAutomaticos: false,
+  soloManual: false,
   maleteroGrande: false,
   soloEco: false,
   bajoPresupuesto: false,
@@ -45,6 +48,52 @@ function cargarFavoritos() {
 
 function guardarFavoritos() {
   localStorage.setItem(FAVS_KEY, JSON.stringify(favoritos));
+}
+
+function cargarProximos() {
+  try {
+    const guardado = localStorage.getItem(PROXIMOS_KEY);
+    if (guardado) return JSON.parse(guardado);
+  } catch (e) {
+    console.warn("No se pudieron leer modelos próximos", e);
+  }
+  return [];
+}
+
+function guardarProximos() {
+  localStorage.setItem(PROXIMOS_KEY, JSON.stringify(proximos));
+  actualizarContadorProximos();
+}
+
+function actualizarContadorProximos() {
+  const el = document.getElementById("contadorProximos");
+  if (el) el.textContent = proximos.length;
+}
+
+function establecerTema(tema) {
+  const esOscuro = tema === "oscuro";
+  document.body.classList.toggle("tema-oscuro", esOscuro);
+  localStorage.setItem(TEMA_KEY, esOscuro ? "oscuro" : "claro");
+
+  const btnTop = document.getElementById("btnTemaTop");
+  if (btnTop) {
+    btnTop.textContent = esOscuro ? "🌸 Modo rosa claro" : "🌙 Modo morado oscuro";
+  }
+
+  const btnClaro = document.getElementById("btnTemaClaro");
+  const btnOscuro = document.getElementById("btnTemaOscuro");
+  if (btnClaro) btnClaro.classList.toggle("activa", !esOscuro);
+  if (btnOscuro) btnOscuro.classList.toggle("activa", esOscuro);
+}
+
+function alternarTema() {
+  const esOscuro = document.body.classList.contains("tema-oscuro");
+  establecerTema(esOscuro ? "claro" : "oscuro");
+}
+
+function iniciarTemaGuardado() {
+  const guardado = localStorage.getItem(TEMA_KEY);
+  establecerTema(guardado === "oscuro" ? "oscuro" : "claro");
 }
 
 function esFavorito(numCoche) {
@@ -104,7 +153,7 @@ function limpiarFiltrosRapidos() {
 
 function actualizarBotonesRapidos() {
   const mapa = {
-    soloAutomaticos: "btnRapidoAuto",
+    soloManual: "btnRapidoManual",
     maleteroGrande: "btnRapidoMaletero",
     soloEco: "btnRapidoEco",
     bajoPresupuesto: "btnRapidoPrecio",
@@ -118,7 +167,7 @@ function actualizarBotonesRapidos() {
 
 function obtenerPorFiltrosRapidos() {
   return coches.filter(c => {
-    if (filtrosRapidos.soloAutomaticos && c.cambio !== "Automático") return false;
+    if (filtrosRapidos.soloManual && c.cambio !== "Manual") return false;
     if (filtrosRapidos.maleteroGrande && (typeof c.maleteroNum !== "number" || c.maleteroNum < 480)) return false;
     if (filtrosRapidos.soloEco && c.etiqueta !== "ECO") return false;
     if (filtrosRapidos.bajoPresupuesto && (typeof c.precioNum !== "number" || c.precioNum > 28000)) return false;
@@ -150,7 +199,7 @@ document.addEventListener("keydown", (e) => {
 
 function cambiarVista(nuevaVista) {
   vistaActual = nuevaVista;
-  const secciones = ["fichas", "rapidos", "comparador", "resumen", "precios", "tamanos", "gasto", "vista3d"];
+  const secciones = ["fichas", "rapidos", "comparador", "resumen", "precios", "tamanos", "gasto", "vista3d", "proximamente"];
   secciones.forEach(s => {
     const el = document.getElementById("vista-" + s);
     if (el) el.classList.toggle("oculto", s !== nuevaVista);
@@ -167,7 +216,7 @@ function cambiarVista(nuevaVista) {
     if (nuevaVista === "gasto") selectOrden.value = "consumoNum";
   }
 
-  const ocultarBarra = ["rapidos", "comparador", "resumen", "vista3d"].includes(nuevaVista);
+  const ocultarBarra = ["rapidos", "comparador", "resumen", "vista3d", "proximamente"].includes(nuevaVista);
   document.getElementById("barraOrden").classList.toggle("oculto", ocultarBarra);
 
   renderizar();
@@ -257,10 +306,10 @@ function renderDetallesCompletosHTML(c) {
         <div class="detalle-item"><strong>📺 Pantalla y cuadro:</strong> ${specs.pantalla || "Según acabado / versión"}</div>
         <div class="detalle-item"><strong>📡 Sensores y cámaras:</strong> ${specs.sensores || c.vision360 || "Según acabado / versión"}</div>
         <div class="detalle-item"><strong>🎨 Colores disponibles:</strong> ${specs.colores || "Según paleta oficial de marca y acabado"}</div>
-        <div class="detalle-item"><strong>📏 Dimensiones:</strong> ${specs.dimensiones || "Consultar ficha técnica"}</div>
-        <div class="detalle-item"><strong>⚡ Motor, potencia y tracción:</strong> ${specs.motor || "Según motorización y acabado"}</div>
-        <div class="detalle-item"><strong>❄️ Climatización y confort:</strong> ${specs.confort || "Según acabado / versión"}</div>
-        <div class="detalle-item"><strong>📱 Conectividad y extras:</strong> ${specs.conectividad || "Según acabado / versión"}</div>
+        <div class="detalle-item"><strong>📏 Dimensiones y maletero:</strong> ${specs.dimensiones || c.maleteroTexto}</div>
+        <div class="detalle-item"><strong>⚡ Motor y cambio:</strong> ${specs.motor || c.cambio}</div>
+        <div class="detalle-item"><strong>❄️ Confort y extras:</strong> ${specs.confort || "Según acabado / versión"}</div>
+        <div class="detalle-item"><strong>📱 Conectividad:</strong> ${specs.conectividad || "Según acabado / versión"}</div>
         <div class="detalle-item"><strong>💡 Iluminación:</strong> ${specs.iluminacion || "Según acabado / versión"}</div>
       </div>
 
@@ -316,7 +365,7 @@ function crearTarjetaHTML(c) {
         ${abierto ? renderDetallesCompletosHTML(c) : ""}
 
         <div class="card-footer">
-          <a class="btn-link" href="${c.urlOficial || '#'}" target="_blank" rel="noopener noreferrer">Web oficial ↗</a>
+          <a class="btn-link" href="${c.urlOficial || '#'}" target="_blank" rel="noopener noreferrer">Ficha / Web ↗</a>
           <button class="btn-3d-mini" onclick="abrirEn3D(${c.n})">3D / 360°</button>
           <button class="btn-comparar-mini ${comp ? "seleccionado" : ""}" onclick="toggleComparar(${c.n})">
             ${comp ? "✓ Comparando" : "+ Comparar"}
@@ -331,7 +380,7 @@ function renderizar() {
   const filtrados = obtenerFiltrados();
   document.getElementById("contadorResultados").textContent = `Mostrando ${filtrados.length} de ${coches.length} modelos`;
   document.getElementById("contadorComparar").textContent = seleccionadosComparar.length;
-  document.getElementById("resumenSeleccionBarra").textContent = `${seleccionadosComparar.length}/3 seleccionados para comparar`;
+  actualizarContadorProximos();
 
   const campoOrden = document.getElementById("criterioOrden").value;
   const ordenados = ordenarLista(filtrados, campoOrden, ordenDescendente);
@@ -342,6 +391,7 @@ function renderizar() {
   renderizarRapidos();
   renderizarComparador();
   renderizarResumen(filtrados);
+  renderizarProximos();
 
   document.getElementById("vista-precios").innerHTML = `
     <table>
@@ -351,7 +401,7 @@ function renderizar() {
           <th>Modelo</th>
           <th>Precio de referencia</th>
           <th>Costes extra y observaciones</th>
-          <th>Enlace oficial</th>
+          <th>Enlace</th>
         </tr>
       </thead>
       <tbody>
@@ -446,7 +496,7 @@ function renderizarComparador() {
     .filter(Boolean);
 
   if (elegidos.length < 2) {
-    contEl.innerHTML = `<div style="padding:20px; color:#475569;">Selecciona al menos <strong>2 coches</strong> (hasta 3) pulsando en los botones de arriba o en «+ Comparar» en las fichas para ver la comparativa lado a lado.</div>`;
+    contEl.innerHTML = `<div style="padding:20px; color:var(--suave);">Selecciona al menos <strong>2 coches</strong> (hasta 3) pulsando en los botones de arriba o en «+ Comparar» en las fichas para ver la comparativa lado a lado.</div>`;
     return;
   }
 
@@ -460,7 +510,6 @@ function renderizarComparador() {
     { label: "Pantalla / Cuadro", render: c => c.specs?.pantalla || "Según acabado / versión" },
     { label: "Sensores / Cámaras", render: c => c.specs?.sensores || c.vision360 || "Según acabado / versión" },
     { label: "Colores", render: c => c.specs?.colores || "Según paleta oficial" },
-    { label: "Dimensiones", render: c => c.specs?.dimensiones || "Consultar ficha" },
     { label: "Pros", render: c => `<div class="pro">✔ ${c.pros || "-"}</div>` },
     { label: "Contras", render: c => `<div class="contra">✘ ${c.contras || "-"}</div>` },
     { label: "Costes extra", render: c => c.costesExtra || "-" },
@@ -501,9 +550,8 @@ function renderizarResumen(lista) {
           <th class="ordenable" onclick="ordenarPorColumnaResumen('cambio')">Cambio ${flechaColumna('cambio')}</th>
           <th class="ordenable" onclick="ordenarPorColumnaResumen('etiqueta')">Etiqueta ${flechaColumna('etiqueta')}</th>
           <th class="ordenable" onclick="ordenarPorColumnaResumen('usoIdeal')">Uso ideal ${flechaColumna('usoIdeal')}</th>
-          <th>Pantalla / Sensores</th>
           <th>Pros / Contras</th>
-          <th>Oficial</th>
+          <th>Enlace</th>
         </tr>
       </thead>
       <tbody>
@@ -517,21 +565,101 @@ function renderizarResumen(lista) {
             <td>${c.cambio}</td>
             <td><span class="badge">${c.etiqueta}</span></td>
             <td>${c.usoIdeal}</td>
-            <td style="min-width:190px; white-space:normal;">
-              <div><strong>📺</strong> ${c.specs?.pantalla || "Según acabado"}</div>
-              <div><strong>📡</strong> ${c.specs?.sensores || c.vision360 || "Según acabado"}</div>
-            </td>
             <td style="min-width:220px; white-space:normal;">
               <div class="pro">✔ ${c.pros}</div>
               <div class="contra">✘ ${c.contras}</div>
             </td>
-            <td><a href="${c.urlOficial}" target="_blank" rel="noopener noreferrer">Web ↗</a></td>
+            <td><a href="${c.urlOficial}" target="_blank" rel="noopener noreferrer">Abrir ↗</a></td>
           </tr>
         `).join("")}
       </tbody>
     </table>
   `;
 }
+
+function renderizarProximos() {
+  const cont = document.getElementById("listaProximos");
+  if (!cont) return;
+
+  if (proximos.length === 0) {
+    cont.innerHTML = `<p style="color:var(--suave);">Aún no has registrado ningún modelo próximo. Usa el formulario de arriba para apuntar los coches que queráis ver después.</p>`;
+    return;
+  }
+
+  cont.innerHTML = proximos.map((item, idx) => `
+    <article class="tarjeta-proximo">
+      <div class="badges-izq">
+        <span class="badge">${item.segmento || "SUV"}</span>
+      </div>
+      <h3>${item.nombre}</h3>
+      <div class="precio">${item.precioTexto || "Precio por confirmar"}</div>
+      ${item.nota ? `<p><strong>Nota:</strong> ${item.nota}</p>` : ""}
+      ${item.enlace ? `<p><a href="${item.enlace}" target="_blank" rel="noopener noreferrer">Ver enlace de referencia ↗</a></p>` : ""}
+      <div class="acciones-proximo">
+        <button class="btn-primario" onclick="promoverProximoACoche(${idx})">➕ Añadir al comparador</button>
+        <button class="btn-peligro" onclick="eliminarProximo(${idx})">Eliminar</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function promoverProximoACoche(idx) {
+  const item = proximos[idx];
+  if (!item) return;
+
+  const nuevoCoche = {
+    n: coches.length + 1,
+    nombre: item.nombre,
+    precioNum: null,
+    precioTexto: item.precioTexto || "Por confirmar",
+    maleteroNum: 0,
+    maleteroTexto: "Consultar ficha",
+    consumoNum: null,
+    consumoTexto: "Consultar ficha",
+    etiqueta: "Según versión",
+    cambio: "Manual / Automático",
+    usoIdeal: "Familiar / Viajes",
+    segmento: item.segmento || "SUV Compacto",
+    vision360: "Consultar cámara/sensores en ficha oficial",
+    url360: "",
+    imagen: "",
+    urlOficial: item.enlace || "#",
+    costesExtra: item.nota || "Revisar condiciones en concesionario",
+    pros: "Añadido desde la lista de próximos modelos",
+    contras: "Completar datos técnicos cuando reviséis la ficha"
+  };
+
+  coches.push(nuevoCoche);
+  guardarCoches();
+  proximos.splice(idx, 1);
+  guardarProximos();
+  renderizar();
+  cambiarVista("fichas");
+}
+
+function eliminarProximo(idx) {
+  proximos.splice(idx, 1);
+  guardarProximos();
+  renderizarProximos();
+}
+
+document.getElementById("formProximoModelo").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById("proxNombre").value.trim();
+  if (!nombre) return;
+
+  proximos.push({
+    nombre,
+    segmento: document.getElementById("proxSegmento").value,
+    precioTexto: document.getElementById("proxPrecio").value.trim(),
+    enlace: document.getElementById("proxEnlace").value.trim(),
+    nota: document.getElementById("proxNota").value.trim()
+  });
+
+  guardarProximos();
+  e.target.reset();
+  renderizarProximos();
+});
 
 function poblarSelector3D() {
   const sel = document.getElementById("selectorCoche3D");
@@ -576,7 +704,7 @@ function actualizar3D() {
       `;
     } else if (coche.url360) {
       contenedor.innerHTML = `
-        <div style="height: 420px; background: #0f172a; color: #f8fafc; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center;">
+        <div style="height: 420px; background: #171022; color: #f3e8ff; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center;">
           <p style="margin:0; font-size:15px;">Este modelo tiene vista 3D/360° externa en:</p>
           <a class="btn-link" style="flex:0;" href="${coche.url360}" target="_blank" rel="noopener noreferrer">Abrir vista 3D / 360° de ${coche.nombre} ↗</a>
         </div>
@@ -587,9 +715,9 @@ function actualizar3D() {
       `;
     } else {
       contenedor.innerHTML = `
-        <div style="height: 420px; background: #0f172a; color: #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center;">
+        <div style="height: 420px; background: #171022; color: #c4b5d6; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center;">
           <p style="margin:0; font-size:15px;">Todavía no hay un modelo 3D asignado para <strong>${coche.nombre}</strong>.</p>
-          <a class="btn-link" style="flex:0;" href="${coche.urlOficial || '#'}" target="_blank" rel="noopener noreferrer">Ver en web oficial ↗</a>
+          <a class="btn-link" style="flex:0;" href="${coche.urlOficial || '#'}" target="_blank" rel="noopener noreferrer">Ver ficha / web ↗</a>
         </div>
         <div class="pie-3d">
           <span>Sin modelo 3D asignado</span>
@@ -616,7 +744,7 @@ function actualizar3D() {
       <div class="contra"><strong>✘ Contras:</strong> ${coche.contras}</div>
     </div>
     ${enlaceDirectoHtml}
-    <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver en web oficial ↗</a>
+    <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver ficha / web ↗</a>
   `;
 }
 
@@ -652,17 +780,7 @@ document.getElementById("formNuevoCoche").addEventListener("submit", (e) => {
     urlOficial: document.getElementById("nuevoUrl").value.trim() || "#",
     costesExtra: document.getElementById("nuevoCostes").value.trim() || "Consultar condiciones",
     pros: document.getElementById("nuevoPros").value.trim() || "Añadido manualmente",
-    contras: document.getElementById("nuevoContras").value.trim() || "Sin especificar",
-    specs: {
-      pantalla: "Según acabado / versión",
-      sensores: "Según acabado / versión",
-      colores: "Según paleta oficial",
-      dimensiones: "Consultar ficha técnica",
-      motor: "Según motorización",
-      confort: "Según acabado / versión",
-      conectividad: "Según acabado / versión",
-      iluminacion: "Según acabado / versión"
-    }
+    contras: document.getElementById("nuevoContras").value.trim() || "Sin especificar"
   };
 
   coches.push(nuevo);
@@ -691,4 +809,5 @@ document.getElementById("btnReset").addEventListener("click", () => {
   }
 });
 
+iniciarTemaGuardado();
 renderizar();
