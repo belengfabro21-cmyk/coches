@@ -3,120 +3,461 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparador de Coches para Papá y Mamá</title>
+  <title>Comparador de Coches — 14 Modelos</title>
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --panel: #ffffff;
+      --texto: #1f2937;
+      --suave: #4b5563;
+      --acento: #2563eb;
+      --borde: #e5e7eb;
+      --ancho-panel: 300px;
+    }
+
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f4f6f9; color: #1f2937; margin: 0; padding: 20px; }
-    header { text-align: center; max-width: 800px; margin: 0 auto 30px; }
-    h1 { color: #111827; margin-bottom: 8px; }
-    .filtros {
-      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-      margin-bottom: 24px;
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texto);
+      overflow-x: hidden;
     }
-    select, input {
-      padding: 10px 14px; border-radius: 8px; border: 1px solid #d1d5db;
-      font-size: 15px; background: white;
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--borde);
+      padding: 12px 18px;
+      flex-wrap: wrap;
     }
+
+    .topbar-izq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-menu {
+      border: 1px solid var(--borde);
+      background: var(--panel);
+      color: var(--texto);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .topbar h1 { font-size: 18px; margin: 0; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--borde);
+      background: #f9fafb;
+      color: var(--texto);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.activa {
+      background: var(--acento);
+      color: #fff;
+      border-color: var(--acento);
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      z-index: 30;
+    }
+
+    .backdrop.activo { display: block; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--ancho-panel);
+      height: 100vh;
+      background: var(--panel);
+      border-right: 1px solid var(--borde);
+      padding: 20px;
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar.abierto { transform: translateX(0); }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--borde);
+      padding-bottom: 12px;
+    }
+
+    .sidebar-header h2 { font-size: 16px; margin: 0; }
+
+    .btn-cerrar {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--suave);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--suave);
+    }
+
+    .campo input,
+    .campo select {
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .menu-secciones {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--borde);
+      padding-top: 14px;
+    }
+
+    .menu-secciones button {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: #f9fafb;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .menu-secciones button.activa {
+      background: #eff6ff;
+      color: var(--acento);
+      border-color: #bfdbfe;
+    }
+
+    .contenido {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 40px;
+      transition: margin-left 0.25s ease;
+    }
+
+    @media (min-width: 900px) {
+      .contenido.desplazado { margin-left: var(--ancho-panel); }
+      .backdrop.activo { display: none; }
+    }
+
+    .aviso {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px; max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
     }
+
     .card {
-      background: white; border-radius: 12px; padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column;
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+
+    .num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--suave);
+    }
+
+    .card h3 { margin: 0; font-size: 18px; }
+
+    .precio {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--acento);
+    }
+
     .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; width: fit-content; margin-bottom: 10px;
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
     }
-    .eco { background: #dcfce7; color: #166534; }
-    .cero { background: #dbeafe; color: #1e40af; }
-    .c { background: #fef9c3; color: #854d0e; }
-    .precio { font-size: 24px; font-weight: 800; color: #2563eb; margin: 8px 0; }
-    ul { padding-left: 18px; line-height: 1.6; color: #4b5563; }
-    .nota {
-      margin-top: auto; background: #f9fafb; padding: 10px;
-      border-radius: 8px; font-size: 14px; border-left: 3px solid #2563eb;
+
+    .meta {
+      font-size: 14px;
+      color: var(--suave);
+      line-height: 1.5;
     }
+
+    .tabla-wrap {
+      background: var(--panel);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--borde);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: var(--suave);
+    }
+
+    .oculto { display: none; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>🚗 Comparador de Coches</h1>
-    <p>Opciones seleccionadas para el cambio de coche de casa</p>
+  <header class="topbar">
+    <div class="topbar-izq">
+      <button class="btn-menu" id="btnToggle" aria-label="Abrir o cerrar panel">☰</button>
+      <h1>🚗 Comparador de Coches</h1>
+    </div>
+
+    <nav class="tabs" aria-label="Apartados de comparación">
+      <button class="tab-btn activa" data-vista="fichas">Fichas</button>
+      <button class="tab-btn" data-vista="precios">Precios</button>
+      <button class="tab-btn" data-vista="tamanos">Tamaños</button>
+      <button class="tab-btn" data-vista="gasto">Gasto</button>
+    </nav>
   </header>
 
-  <div class="filtros">
-    <select id="filtroEtiqueta" onchange="filtrar()">
-      <option value="todas">Todas las etiquetas DGT</option>
-      <option value="ECO">Etiqueta ECO</option>
-      <option value="CERO">Etiqueta CERO</option>
-      <option value="C">Etiqueta C</option>
-    </select>
+  <div class="backdrop" id="backdrop"></div>
 
-    <input type="number" id="precioMax" placeholder="Presupuesto máx. (€)" oninput="filtrar()">
-  </div>
-
-  <div class="grid" id="listaCoches">
-    <!-- Coche 1 -->
-    <div class="card" data-etiqueta="ECO" data-precio="26500">
-      <span class="badge eco">Etiqueta ECO</span>
-      <h2>Toyota Corolla Touring Sports</h2>
-      <div class="precio">26.500 €</div>
-      <ul>
-        <li><strong>Motor:</strong> Híbrido (140 CV)</li>
-        <li><strong>Consumo:</strong> ~4,7 L/100 km</li>
-        <li><strong>Maletero:</strong> 596 litros</li>
-        <li><strong>Cambio:</strong> Automático</li>
-      </ul>
-      <div class="nota"><strong>Lo mejor:</strong> Muy fiable, gasta poquísimo en ciudad y tiene un maletero enorme.</div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Filtros y apartados</h2>
+      <button class="btn-cerrar" id="btnCerrar" aria-label="Cerrar panel">✕</button>
     </div>
 
-    <!-- Coche 2 -->
-    <div class="card" data-etiqueta="ECO" data-precio="24900">
-      <span class="badge eco">Etiqueta ECO</span>
-      <h2>Hyundai Kona Híbrido</h2>
-      <div class="precio">24.900 €</div>
-      <ul>
-        <li><strong>Motor:</strong> Híbrido (129 CV)</li>
-        <li><strong>Consumo:</strong> ~4,5 L/100 km</li>
-        <li><strong>Maletero:</strong> 466 litros</li>
-        <li><strong>Cambio:</strong> Automático</li>
-      </ul>
-      <div class="nota"><strong>Lo mejor:</strong> Postura de conducción alta (muy cómoda para entrar y salir).</div>
+    <div class="menu-secciones">
+      <button class="activa" data-vista="fichas">📋 Todas las fichas</button>
+      <button data-vista="precios">💶 Comparar precios</button>
+      <button data-vista="tamanos">📦 Comparar tamaños (maletero)</button>
+      <button data-vista="gasto">⛽ Comparar gasto y etiqueta</button>
     </div>
 
-    <!-- Coche 3 -->
-    <div class="card" data-etiqueta="C" data-precio="22800">
-      <span class="badge c">Etiqueta C</span>
-      <h2>SEAT Ateca 1.5 TSI</h2>
-      <div class="precio">22.800 €</div>
-      <ul>
-        <li><strong>Motor:</strong> Gasolina (150 CV)</li>
-        <li><strong>Consumo:</strong> ~6,2 L/100 km</li>
-        <li><strong>Maletero:</strong> 510 litros</li>
-        <li><strong>Cambio:</strong> Manual / DSG</li>
-      </ul>
-      <div class="nota"><strong>Lo mejor:</strong> Buen precio, espacioso por dentro y muy cómodo en carretera.</div>
+    <div class="campo">
+      <label for="buscarModelo">Buscar modelo</label>
+      <input type="text" id="buscarModelo" placeholder="Ej. Mazda, Toyota, Honda..." oninput="renderizar()">
     </div>
-  </div>
+
+    <div class="campo">
+      <label for="filtroEtiqueta">Etiqueta</label>
+      <select id="filtroEtiqueta" onchange="renderizar()">
+        <option value="todas">Todas</option>
+        <option value="ECO">ECO</option>
+        <option value="C / ECO">C / ECO</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="precioMax">Precio máximo (€)</label>
+      <input type="number" id="precioMax" placeholder="Ej. 28000" oninput="renderizar()">
+    </div>
+  </aside>
+
+  <main class="contenido" id="contenido">
+    <div class="aviso">
+      <strong>Nota:</strong> Los precios más bajos suelen exigir financiación con la marca y entrega de coche usado (al contado suelen subir entre 1.500 € y 2.500 €). Los precios del Toyota Yaris Cross (n.º 8) y Toyota C-HR (n.º 12) estaban parcialmente tapados en las capturas, por lo que aparecen como estimados hasta que confirmes los exactos. Los consumos son orientativos.
+    </div>
+
+    <section id="vista-fichas" class="grid"></section>
+    <section id="vista-precios" class="tabla-wrap oculto"></section>
+    <section id="vista-tamanos" class="tabla-wrap oculto"></section>
+    <section id="vista-gasto" class="tabla-wrap oculto"></section>
+  </main>
 
   <script>
-    function filtrar() {
-      const etiqueta = document.getElementById('filtroEtiqueta').value;
-      const max = parseFloat(document.getElementById('precioMax').value) || Infinity;
-      const tarjetas = document.querySelectorAll('.card');
+    const coches = [
+      { n: 1,  nombre: "Mitsubishi ASX",        precio: 20450, precioAprox: false, maletero: "332–422 L", maleteroNum: 422, etiqueta: "C / ECO", consumoEst: "5,0–6,0 L/100 km (est.)" },
+      { n: 2,  nombre: "Nissan Juke",           precio: 20975, precioAprox: false, maletero: "422 L",     maleteroNum: 422, etiqueta: "C / ECO", consumoEst: "4,8–5,9 L/100 km (est.)" },
+      { n: 3,  nombre: "Suzuki Vitara",         precio: 23750, precioAprox: false, maletero: "362 L",     maleteroNum: 362, etiqueta: "ECO",     consumoEst: "5,3–5,8 L/100 km (est.)" },
+      { n: 4,  nombre: "KGM Torres",            precio: 24650, precioAprox: false, maletero: "703 L",     maleteroNum: 703, etiqueta: "C / ECO", consumoEst: "7,5–8,5 L/100 km (est.)" },
+      { n: 5,  nombre: "Mazda CX-30",           precio: 25200, precioAprox: false, maletero: "430 L",     maleteroNum: 430, etiqueta: "ECO",     consumoEst: "5,6–6,2 L/100 km (est.)" },
+      { n: 6,  nombre: "Mitsubishi Grandis",    precio: 25450, precioAprox: false, maletero: "434–566 L", maleteroNum: 566, etiqueta: "ECO",     consumoEst: "5,0–6,0 L/100 km (est.)" },
+      { n: 7,  nombre: "Suzuki S-Cross",        precio: 25600, precioAprox: false, maletero: "430 L",     maleteroNum: 430, etiqueta: "ECO",     consumoEst: "5,3–5,8 L/100 km (est.)" },
+      { n: 8,  nombre: "Toyota Yaris Cross",    precio: 26000, precioAprox: true,  maletero: "397 L",     maleteroNum: 397, etiqueta: "ECO",     consumoEst: "4,5–5,0 L/100 km (est.)" },
+      { n: 9,  nombre: "Toyota Corolla TS (Familiar)", precio: 26500, precioAprox: false, maletero: "596 L", maleteroNum: 596, etiqueta: "ECO", consumoEst: "4,5–5,0 L/100 km (est.)" },
+      { n: 10, nombre: "Honda Jazz Crosstar",   precio: 26750, precioAprox: false, maletero: "304 L",     maleteroNum: 304, etiqueta: "ECO",     consumoEst: "4,5–4,8 L/100 km (est.)" },
+      { n: 11, nombre: "Nissan Qashqai",        precio: 27900, precioAprox: false, maletero: "504 L",     maleteroNum: 504, etiqueta: "ECO",     consumoEst: "5,1–6,4 L/100 km (est.)" },
+      { n: 12, nombre: "Toyota C-HR",           precio: 27900, precioAprox: true,  maletero: "388 L",     maleteroNum: 388, etiqueta: "ECO",     consumoEst: "4,7–5,2 L/100 km (est.)" },
+      { n: 13, nombre: "Honda HR-V e:HEV",      precio: 29800, precioAprox: false, maletero: "319 L",     maleteroNum: 319, etiqueta: "ECO",     consumoEst: "5,4 L/100 km (est.)" },
+      { n: 14, nombre: "Mazda CX-5",            precio: 29995, precioAprox: false, maletero: "522 L",     maleteroNum: 522, etiqueta: "ECO",     consumoEst: "6,0–6,8 L/100 km (est.)" }
+    ];
 
-      tarjetas.forEach(card => {
-        const cardEtiqueta = card.dataset.etiqueta;
-        const cardPrecio = parseFloat(card.dataset.precio);
-        const coincideEtiqueta = (etiqueta === 'todas' || cardEtiqueta === etiqueta);
-        const coincidePrecio = cardPrecio <= max;
-        card.style.display = (coincideEtiqueta && coincidePrecio) ? 'flex' : 'none';
-      });
+    let vistaActual = "fichas";
+
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    const contenido = document.getElementById("contenido");
+
+    function togglePanel(forzar) {
+      const abrir = typeof forzar === "boolean" ? forzar : !sidebar.classList.contains("abierto");
+      sidebar.classList.toggle("abierto", abrir);
+      backdrop.classList.toggle("activo", abrir);
+      contenido.classList.toggle("desplazado", abrir);
     }
-  </script>
 
-</body>
-</html>
+    document.getElementById("btnToggle").addEventListener("click", () => togglePanel());
+    document.getElementById("btnCerrar").addEventListener("click", () => togglePanel(false));
+    backdrop.addEventListener("click", () => togglePanel(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") togglePanel(false); });
+
+    function cambiarVista(nuevaVista) {
+      vistaActual = nuevaVista;
+      const secciones = ["fichas", "precios", "tamanos", "gasto"];
+      secciones.forEach(s => {
+        document.getElementById("vista-" + s).classList.toggle("oculto", s !== nuevaVista);
+      });
+      document.querySelectorAll("[data-vista]").forEach(btn => {
+        btn.classList.toggle("activa", btn.dataset.vista === nuevaVista);
+      });
+      renderizar();
+    }
+
+    document.querySelectorAll("[data-vista]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        cambiarVista(btn.dataset.vista);
+        if (window.innerWidth < 900) togglePanel(false);
+      });
+    });
+
+    function obtenerFiltrados() {
+      const texto = document.getElementById("buscarModelo").value.trim().toLowerCase();
+      const etiq = document.getElementById("filtroEtiqueta").value;
+      const max = parseFloat(document.getElementById("precioMax").value) || Infinity;
+
+      return coches.filter(c =>
+        c.nombre.toLowerCase().includes(texto) &&
+        (etiq === "todas" || c.etiqueta === etiq) &&
+        c.precio <= max
+      );
+    }
+
+    function fmtPrecio(c) {
+      return `${c.precioAprox ? "~" : ""}${c.precio.toLocaleString("es-ES")} €`;
+    }
+
+    function renderizar() {
+      const lista = obtenerFiltrados();
+
+      // 1. Fichas generales
+      document.getElementById("vista-fichas").innerHTML = lista.map(c => `
+        <article class="card">
+          <span class="num">#${c.n}</span>
+          <h3>${c.nombre}</h3>
+          <div class="precio">${fmtPrecio(c)}</div>
+          <span class="badge">${c.etiqueta}</span>
+          <div class="meta">
+            <strong>Maletero:</strong> ${c.maletero}<br>
+            <strong>Gasto orientativo:</strong> ${c.consumoEst}
+          </div>
+        </article>
+      `).join("") || "<p>No hay modelos que coincidan con el filtro.</p>";
+
+      // 2. Comparar precios (ordenados de menor a mayor)
+      const porPrecio = [...lista].sort((a, b) => a.precio - b.precio);
+      document.getElementById("vista-precios").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Precio desde</th>
+              <th>Est. al contado (+1.500–2.500 €)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${porPrecio.map(c => `
+              <tr>
+                <td><strong>${c.nombre}</strong></td>
+                <td>${fmtPrecio(c)}</td>
+                <td>~${(c.precio + 1500).toLocaleString("es-ES")} € – ${(c.precio + 2500).toLocaleString("es-ES")} €</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      // 3. Comparar tamaños (ordenados por capacidad de maletero)
+      const porTamano = [...lista].sort((a, b) => b.maleteroNum - a.maleteroNum);
+      document.getElementById("vista-tamanos").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Maletero</th>
+              <th>Referencia rápida</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${porTamano.map(c => `
+              <tr>
+                <td><strong>${c.nombre}</strong></td>
+                <td>${c.maletero}</td>
+                <td>${c.maleteroNum >= 500 ? "Muy amplio / familiar" : c.maleteroNum >= 400 ? "Intermedio" : "Compacto
