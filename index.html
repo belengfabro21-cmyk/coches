@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de Coches para Papá y Mamá</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6f9; color: #1f2937; margin: 0; padding: 20px; }
+    header { text-align: center; max-width: 800px; margin: 0 auto 30px; }
+    h1 { color: #111827; margin-bottom: 8px; }
+    .filtros {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    select, input {
+      padding: 10px 14px; border-radius: 8px; border: 1px solid #d1d5db;
+      font-size: 15px; background: white;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px; max-width: 1100px; margin: 0 auto;
+    }
+    .card {
+      background: white; border-radius: 12px; padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; width: fit-content; margin-bottom: 10px;
+    }
+    .eco { background: #dcfce7; color: #166534; }
+    .cero { background: #dbeafe; color: #1e40af; }
+    .c { background: #fef9c3; color: #854d0e; }
+    .precio { font-size: 24px; font-weight: 800; color: #2563eb; margin: 8px 0; }
+    ul { padding-left: 18px; line-height: 1.6; color: #4b5563; }
+    .nota {
+      margin-top: auto; background: #f9fafb; padding: 10px;
+      border-radius: 8px; font-size: 14px; border-left: 3px solid #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚗 Comparador de Coches</h1>
+    <p>Opciones seleccionadas para el cambio de coche de casa</p>
+  </header>
+
+  <div class="filtros">
+    <select id="filtroEtiqueta" onchange="filtrar()">
+      <option value="todas">Todas las etiquetas DGT</option>
+      <option value="ECO">Etiqueta ECO</option>
+      <option value="CERO">Etiqueta CERO</option>
+      <option value="C">Etiqueta C</option>
+    </select>
+
+    <input type="number" id="precioMax" placeholder="Presupuesto máx. (€)" oninput="filtrar()">
+  </div>
+
+  <div class="grid" id="listaCoches">
+    <!-- Coche 1 -->
+    <div class="card" data-etiqueta="ECO" data-precio="26500">
+      <span class="badge eco">Etiqueta ECO</span>
+      <h2>Toyota Corolla Touring Sports</h2>
+      <div class="precio">26.500 €</div>
+      <ul>
+        <li><strong>Motor:</strong> Híbrido (140 CV)</li>
+        <li><strong>Consumo:</strong> ~4,7 L/100 km</li>
+        <li><strong>Maletero:</strong> 596 litros</li>
+        <li><strong>Cambio:</strong> Automático</li>
+      </ul>
+      <div class="nota"><strong>Lo mejor:</strong> Muy fiable, gasta poquísimo en ciudad y tiene un maletero enorme.</div>
+    </div>
+
+    <!-- Coche 2 -->
+    <div class="card" data-etiqueta="ECO" data-precio="24900">
+      <span class="badge eco">Etiqueta ECO</span>
+      <h2>Hyundai Kona Híbrido</h2>
+      <div class="precio">24.900 €</div>
+      <ul>
+        <li><strong>Motor:</strong> Híbrido (129 CV)</li>
+        <li><strong>Consumo:</strong> ~4,5 L/100 km</li>
+        <li><strong>Maletero:</strong> 466 litros</li>
+        <li><strong>Cambio:</strong> Automático</li>
+      </ul>
+      <div class="nota"><strong>Lo mejor:</strong> Postura de conducción alta (muy cómoda para entrar y salir).</div>
+    </div>
+
+    <!-- Coche 3 -->
+    <div class="card" data-etiqueta="C" data-precio="22800">
+      <span class="badge c">Etiqueta C</span>
+      <h2>SEAT Ateca 1.5 TSI</h2>
+      <div class="precio">22.800 €</div>
+      <ul>
+        <li><strong>Motor:</strong> Gasolina (150 CV)</li>
+        <li><strong>Consumo:</strong> ~6,2 L/100 km</li>
+        <li><strong>Maletero:</strong> 510 litros</li>
+        <li><strong>Cambio:</strong> Manual / DSG</li>
+      </ul>
+      <div class="nota"><strong>Lo mejor:</strong> Buen precio, espacioso por dentro y muy cómodo en carretera.</div>
+    </div>
+  </div>
+
+  <script>
+    function filtrar() {
+      const etiqueta = document.getElementById('filtroEtiqueta').value;
+      const max = parseFloat(document.getElementById('precioMax').value) || Infinity;
+      const tarjetas = document.querySelectorAll('.card');
+
+      tarjetas.forEach(card => {
+        const cardEtiqueta = card.dataset.etiqueta;
+        const cardPrecio = parseFloat(card.dataset.precio);
+        const coincideEtiqueta = (etiqueta === 'todas' || cardEtiqueta === etiqueta);
+        const coincidePrecio = cardPrecio <= max;
+        card.style.display = (coincideEtiqueta && coincidePrecio) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
