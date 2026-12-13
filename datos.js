@@ -12,11 +12,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
+    vision360: "Sensores y cámara trasera según acabado (consultar cámara 360° en web oficial)",
     imagen: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.mitsubishi-motors.es/coches/asx",
     costesExtra: "Al contado sube ~1.500–2.000 €. Versión híbrida automática más cara que gasolina.",
-    pros: "Banqueta trasera deslizante, tamaño manejable en ciudad, garantía amplia.",
-    contras: "Plazas traseras justas si viajan 3 adultos; diseño muy similar al Renault Captur."
+    pros: "Banqueta trasera deslizante, tamaño manejable en ciudad, entrada cómoda.",
+    contras: "Plazas traseras justas si viajan 3 adultos."
   },
   {
     n: 2,
@@ -31,11 +32,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
+    vision360: "Cámara de visión trasera / periférica según acabado en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.nissan.es/vehiculos/nuevos-vehiculos/juke.html",
     costesExtra: "+1.500 € al contado frente a financiado; el Hybrid pierde algo de maletero.",
-    pros: "Precio de acceso muy competitivo, ágil para aparcar, buen equipamiento.",
-    contras: "Visibilidad trasera limitada y plazas traseras algo cerradas."
+    pros: "Precio ajustado, fácil para aparcar en ciudad, buen equipamiento.",
+    contras: "Visibilidad trasera algo limitada y plazas traseras más estrechas."
   },
   {
     n: 3,
@@ -50,11 +52,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
+    vision360: "Cámara trasera y sensores de aparcamiento según versión",
     imagen: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://auto.suzuki.es/modelos/hibridos/vitara",
-    costesExtra: "Mantenimiento sencillo y económico; opción de tracción 4x4 AllGrip.",
-    pros: "Muy ligero, fiable, buena visibilidad y postura elevada cómoda para entrar.",
-    contras: "Interior más sencillo/clásico y maletero pequeño en la versión híbrida pura."
+    costesExtra: "Mantenimiento sencillo y económico; opción 4x4 AllGrip en determinadas versiones.",
+    pros: "Postura elevada cómoda para entrar y salir, buena visibilidad, fiabilidad.",
+    contras: "Interior sencillo y maletero pequeño en la versión híbrida pura."
   },
   {
     n: 4,
@@ -69,11 +72,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Familiar / Viajes",
     segmento: "SUV Familiar",
+    vision360: "Cámaras y ayudas al aparcamiento según acabado en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.kgm.es/modelos/torres",
-    costesExtra: "Mayor gasto de combustible en la versión gasolina pura; seguro algo superior por tamaño.",
-    pros: "Maletero gigantesco (el mayor de la lista), muy amplio y robusto.",
-    contras: "Consumo alto en gasolina y dimensiones grandes para garajes estrechos."
+    costesExtra: "Mayor gasto de combustible en gasolina pura; seguro algo superior por tamaño.",
+    pros: "Maletero enorme, 5 plazas muy amplias y postura alta.",
+    contras: "Consumo alto en gasolina y coche grande para calles/garajes estrechos."
   },
   {
     n: 5,
@@ -88,17 +92,18 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Mixto / Carretera",
     segmento: "SUV Compacto",
+    vision360: "Monitor de visión 360° disponible según acabado en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.mazda.es/gama/mazda-cx-30/",
-    costesExtra: "+1.400 € al contado; motor atmosférico sin turbo (bajo riesgo de averías caras).",
-    pros: "Calidad interior sobresaliente, muy silencioso y cómodo en autopista, cambio manual excelente.",
-    contras: "Plazas traseras y maletero correctos sin destacar; en ciudad gasta más que un híbrido Toyota."
+    costesExtra: "+1.400 € al contado; motor atmosférico sin turbo.",
+    pros: "Muy cómodo en carretera, silencioso y bien acabado por dentro.",
+    contras: "En ciudad pura gasta más que un híbrido Toyota; espacio trasero medio."
   },
   {
     n: 6,
     nombre: "Mitsubishi Grandis",
     precioNum: 26450,
-    precioTexto: "Desde 26.450 € (versión base en web oficial)",
+    precioTexto: "Desde 26.450 € (web oficial)",
     maleteroNum: 576,
     maleteroTexto: "576 L (492–624 L en versión HEV)",
     consumoNum: 5.5,
@@ -107,11 +112,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Familiar / Viajes",
     segmento: "SUV Familiar",
+    vision360: "Asistentes de aparcamiento y visión según acabado en web oficial",
     imagen: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.mitsubishi-motors.es/",
-    costesExtra: "Diferencia de precio notable entre microhíbrido manual e híbrido automático.",
-    pros: "Gran capacidad de carga y enfoque familiar versátil con etiqueta ECO.",
-    contras: "Modelo reciente con menos historial a largo plazo en el mercado."
+    costesExtra: "Diferencia de precio entre microhíbrido manual e híbrido automático.",
+    pros: "Buen maletero y enfoque práctico para viajar en familia.",
+    contras: "Modelo reciente; conviene revisar consumo exacto de la versión elegida."
   },
   {
     n: 7,
@@ -126,11 +132,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Mixto / Carretera",
     segmento: "SUV Compacto",
+    vision360: "Cámara 360° y sensores de aparcamiento según versión en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://auto.suzuki.es/modelos/hibridos/s-cross",
-    costesExtra: "Mantenimiento contenido; versión 1.4 Mild Hybrid ofrece mejor relación precio/maletero.",
-    pros: "Espacioso por dentro para su tamaño exterior, buena visibilidad y fiabilidad japonesa.",
-    contras: "Interior sobrio y maletero muy reducido si se elige el híbrido autorrecargable."
+    costesExtra: "Mantenimiento contenido; el 1.4 Mild Hybrid conserva mejor maletero.",
+    pros: "Espacio interior práctico, buena visibilidad y enfoque tranquilo.",
+    contras: "Acabados sencillos y maletero reducido en la versión híbrida pura."
   },
   {
     n: 8,
@@ -145,11 +152,12 @@ const COCHES_INICIALES = [
     cambio: "Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
+    vision360: "Cámara trasera y sensores de aparcamiento según acabado",
     imagen: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.toyota.es/coches/yaris-cross",
-    costesExtra: "Hasta 15 años de garantía Toyota Relax pasando revisiones oficiales; bajo impuesto.",
-    pros: "Consumo ridículo en ciudad, cambio automático de serie, fácil de aparcar y altísima fiabilidad.",
-    contras: "Insonorización justa en autopista y plazas traseras estrechas."
+    costesExtra: "Programa de garantía ampliada Toyota Relax según revisiones; bajo impuesto.",
+    pros: "Consumo muy bajo en ciudad, cambio automático de serie y fácil de aparcar.",
+    contras: "Plazas traseras algo estrechas y más ruidoso en autopista."
   },
   {
     n: 9,
@@ -164,11 +172,12 @@ const COCHES_INICIALES = [
     cambio: "Automático",
     usoIdeal: "Familiar / Viajes",
     segmento: "Familiar / Compacto",
+    vision360: "Cámara trasera y sensores según acabado en web oficial",
     imagen: "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.toyota.es/coches/corolla-touring-sports",
-    costesExtra: "Mantenimiento predecible y muy bajo desgaste de frenos por frenada regenerativa.",
-    pros: "Maletero enorme y muy aprovechable, gasto mínimo tanto en ciudad como viaje, automático.",
-    contras: "Es un coche más bajo que un SUV (hay que agacharse un poco más al entrar)."
+    costesExtra: "Gasto de combustible muy bajo y mantenimiento predecible.",
+    pros: "Maletero amplio para viajes, consumo muy bajo y cambio automático.",
+    contras: "Asiento más bajo que un SUV al entrar o salir."
   },
   {
     n: 10,
@@ -183,11 +192,12 @@ const COCHES_INICIALES = [
     cambio: "Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
+    vision360: "Cámara trasera y sensores de aparcamiento según versión",
     imagen: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.honda.es/cars/new/jazz-crosstar/overview.html",
-    costesExtra: "Consumo urbano bajísimo; recambios oficiales algo más caros que la media.",
-    pros: "Visibilidad panorámica increíble, asientos traseros abatibles hacia arriba (Magic Seats), muy cómodo.",
-    contras: "Maletero base pequeño (304 L) y precio elevado para su tamaño."
+    costesExtra: "Consumo urbano muy contenido; revisar precios de mantenimiento oficial.",
+    pros: "Gran visibilidad y facilidad de acceso/uso diario, cambio automático.",
+    contras: "Maletero pequeño (304 L) para equipaje grande."
   },
   {
     n: 11,
@@ -202,11 +212,12 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Familiar / Viajes",
     segmento: "SUV Compacto",
+    vision360: "Cámara de visión 360° disponible según acabado en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.nissan.es/vehiculos/nuevos-vehiculos/qashqai.html",
-    costesExtra: "+1.500 € al contado; la versión e-POWER automática es notablemente más cara que el mHEV.",
-    pros: "Muy equilibrado en espacio, confort de marcha, puertas traseras que abren casi 90° (ideal familias).",
-    contras: "El consumo del microhíbrido sube en ciudad si no se elige el e-POWER."
+    costesExtra: "+1.500 € al contado; la versión e-POWER sube el precio de compra.",
+    pros: "Muy equilibrado en espacio, comodidad y apertura amplia de puertas traseras.",
+    contras: "El consumo del microhíbrido sube algo en ciudad frente al e-POWER."
   },
   {
     n: 12,
@@ -221,11 +232,12 @@ const COCHES_INICIALES = [
     cambio: "Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Compacto",
+    vision360: "Cámara trasera y sensores según acabado en web oficial",
     imagen: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.toyota.es/coches/c-hr",
-    costesExtra: "+2.525 € al contado frente a financiado; seguro algo más alto por estética/valor.",
-    pros: "Diseño muy atractivo, tecnología moderna, consumo muy bajo y automático de serie.",
-    contras: "Plazas traseras oscuras (ventanillas pequeñas) y maletero justo para 4 maletas."
+    costesExtra: "+2.525 € al contado frente a financiado.",
+    pros: "Consumo bajo, automático de serie y conducción suave en ciudad.",
+    contras: "Plazas traseras más oscuras y maletero moderado."
   },
   {
     n: 13,
@@ -240,11 +252,12 @@ const COCHES_INICIALES = [
     cambio: "Automático",
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Compacto",
+    vision360: "Cámara trasera y sensores de aparcamiento en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.honda.es/cars/new/hr-v-hybrid/overview.html",
-    costesExtra: "Precio de partida alto pero viene muy equipado desde el acabado base.",
-    pros: "Espacio enorme para las piernas detrás, suavidad de marcha en ciudad, asientos Magic Seats.",
-    contras: "Maletero pequeño (319 L) y ruido del motor al acelerar fuerte en subidas."
+    costesExtra: "Precio de tarifa elevado; viene bien equipado desde el acabado base.",
+    pros: "Buen espacio para piernas detrás, marcha suave y automático.",
+    contras: "Maletero pequeño (319 L) para viajes con mucho equipaje."
   },
   {
     n: 14,
@@ -259,10 +272,51 @@ const COCHES_INICIALES = [
     cambio: "Manual / Automático",
     usoIdeal: "Familiar / Viajes",
     segmento: "SUV Familiar",
+    vision360: "Monitor de visión 360° disponible según acabado en ficha oficial",
     imagen: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
     urlOficial: "https://www.mazda.es/gama/mazda-cx-5/",
-    costesExtra: "Consumo superior a los híbridos puros en ciudad; muy buena reventa y fiabilidad.",
-    pros: "Coche de categoría superior en acabados, comodidad en viajes largos y gran maletero.",
-    contras: "Más grande para callejear y mayor gasto de gasolina en trayectos cortos."
+    costesExtra: "Consumo superior en ciudad frente a híbridos puros.",
+    pros: "Muy cómodo en carretera, buen maletero y sensación sólida.",
+    contras: "Más grande para callejear y mayor gasto en trayectos cortos."
+  },
+  {
+    n: 15,
+    nombre: "Renault Symbioz",
+    precioNum: 26620,
+    precioTexto: "Desde 26.620 € financiado / 30.350 € contado",
+    maleteroNum: 492,
+    maleteroTexto: "Hasta 624 L (banqueta trasera deslizante)",
+    consumoNum: 4.7,
+    consumoTexto: "~4,7 L/100 km E-Tech híbrido (etiqueta ECO)",
+    etiqueta: "ECO",
+    cambio: "Automático",
+    usoIdeal: "Familiar / Viajes",
+    segmento: "SUV Compacto",
+    vision360: "Cámara / visión periférica según acabado en ficha oficial",
+    imagen: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+    urlOficial: "https://www.renault.es/vehiculos/symbioz.html",
+    costesExtra: "Revisar diferencias entre financiación y contado según campaña vigente.",
+    pros: "Etiqueta ECO, banqueta deslizante y buen espacio para 5 plazas.",
+    contras: "Las versiones más equipadas pueden acercarse o superar los 35.000 €."
+  },
+  {
+    n: 16,
+    nombre: "Škoda Karoq",
+    precioNum: 25800,
+    precioTexto: "Desde 25.800 € financiado / ~26.177 € contado (acceso)",
+    maleteroNum: 521,
+    maleteroTexto: "521 L (hasta 1.630 L plegado)",
+    consumoNum: 5.8,
+    consumoTexto: "~5,8 L/100 km WLTP (1.0 TSI 115 CV)",
+    etiqueta: "Según versión",
+    cambio: "Manual / Automático",
+    usoIdeal: "Familiar / Viajes",
+    segmento: "SUV Compacto",
+    vision360: "Cámara y asistentes de aparcamiento según versión en web oficial",
+    imagen: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80",
+    urlOficial: "https://www.skoda.es/modelos/karoq/karoq",
+    costesExtra: "Las versiones con más motor/acabado o cambio automático suben de precio.",
+    pros: "Muy práctico por dentro, buen maletero y postura cómoda.",
+    contras: "El acceso económico no lleva etiqueta ECO."
   }
 ];
