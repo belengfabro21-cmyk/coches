@@ -98,7 +98,7 @@ const COCHES_INICIALES = [
     n: 6,
     nombre: "Mitsubishi Grandis",
     precioNum: 26450,
-    precioTexto: "Desde 26.450 € (web oficial)",
+    precioTexto: "Desde 26.450 € (versión base en web oficial)",
     maleteroNum: 576,
     maleteroTexto: "576 L (492–624 L en versión HEV)",
     consumoNum: 5.5,
