@@ -1,12 +1,14 @@
-const STORAGE_KEY = "comparador_coches_v9";
+const STORAGE_KEY = "comparador_coches_v12";
 const FAVS_KEY = "comparador_coches_favs_v1";
 const TEMA_KEY = "comparador_coches_tema_v1";
 const PROXIMOS_KEY = "comparador_coches_proximos_v1";
+const BUZON_KEY = "comparador_coches_buzon_v1";
 const IMAGEN_RESPALDO = "";
 
 let coches = cargarCoches();
 let favoritos = cargarFavoritos();
 let proximos = cargarProximos();
+let buzonPeticiones = cargarBuzon();
 let desplegados = [];
 let seleccionadosComparar = [];
 let vistaActual = "fichas";
@@ -22,18 +24,28 @@ const filtrosRapidos = {
   soloFavoritos: false
 };
 
-function sincronizarImagenesIniciales(listaGuardada) {
+function sincronizarIniciales(listaGuardada) {
   if (typeof COCHES_INICIALES === "undefined" || !Array.isArray(listaGuardada)) {
     return listaGuardada;
   }
+  const sinCorolla = listaGuardada.filter(c => !/corolla/i.test(c.nombre || ""));
   const mapaInicial = new Map(COCHES_INICIALES.map(c => [c.n, c]));
-  return listaGuardada.map(coche => {
+  const combinada = sinCorolla.map(coche => {
     const inicial = mapaInicial.get(coche.n);
-    if (inicial && (!coche.imagen || coche.imagen.trim() === "") && inicial.imagen) {
-      return { ...coche, imagen: inicial.imagen };
-    }
-    return coche;
+    if (!inicial) return coche;
+    return {
+      ...inicial,
+      ...coche,
+      imagen: coche.imagen && coche.imagen.trim() !== "" ? coche.imagen : inicial.imagen,
+      coloresHex: coche.coloresHex || inicial.coloresHex
+    };
   });
+  COCHES_INICIALES.forEach(inicial => {
+    if (!combinada.some(c => c.n === inicial.n)) {
+      combinada.push({ ...inicial });
+    }
+  });
+  return combinada;
 }
 
 function cargarCoches() {
@@ -42,7 +54,7 @@ function cargarCoches() {
     if (guardado) {
       const parsed = JSON.parse(guardado);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return sincronizarImagenesIniciales(parsed);
+        return sincronizarIniciales(parsed);
       }
     }
   } catch (e) {
@@ -82,6 +94,20 @@ function cargarProximos() {
 function guardarProximos() {
   localStorage.setItem(PROXIMOS_KEY, JSON.stringify(proximos));
   actualizarContadorProximos();
+}
+
+function cargarBuzon() {
+  try {
+    const guardado = localStorage.getItem(BUZON_KEY);
+    if (guardado) return JSON.parse(guardado);
+  } catch (e) {
+    console.warn("No se pudo leer el buzón de peticiones", e);
+  }
+  return [];
+}
+
+function guardarBuzon() {
+  localStorage.setItem(BUZON_KEY, JSON.stringify(buzonPeticiones));
 }
 
 function actualizarContadorProximos() {
@@ -308,23 +334,50 @@ function flechaColumna(col) {
 }
 
 function obtenerUrlEmbed3D(url) {
-  if (!url) return "";
-  if (url.includes("/embed")) return url;
-  const matchSketchfab = url.match(/sketchfab\.com\/3d-models\/[^/?#]*-([a-zA-Z0-9]+)(?:[/?#]|$)/);
+  if (!url || typeof url !== "string") return "";
+  const limpia = url.trim();
+  if (!limpia) return "";
+  if (limpia.includes("sketchfab.com/models/") && limpia.includes("/embed")) {
+    return limpia;
+  }
+  const matchSketchfab = limpia.match(/sketchfab\.com\/3d-models\/[^/?#]*-([a-zA-Z0-9]{16,})(?:[/?#]|$)/);
   if (matchSketchfab && matchSketchfab[1]) {
     return `https://sketchfab.com/models/${matchSketchfab[1]}/embed`;
   }
   return "";
 }
 
+function renderCirculitosColoresHTML(c) {
+  const lista = Array.isArray(c.coloresHex) ? c.coloresHex : [];
+  if (lista.length === 0) return "";
+  const puntos = lista.map(col => `
+    <span
+      title="${col.nombre}"
+      aria-label="${col.nombre}"
+      style="display:inline-block; width:15px; height:15px; border-radius:50%; background:${col.hex}; border:1.5px solid rgba(128,128,128,0.55); box-shadow:0 1px 2px rgba(0,0,0,0.18); flex-shrink:0;">
+    </span>
+  `).join("");
+
+  return `
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:8px 0 4px;">
+      <span style="font-size:12px; color:var(--suave);">Colores:</span>
+      ${puntos}
+    </div>
+  `;
+}
+
 function renderDetallesCompletosHTML(c) {
   const specs = c.specs || {};
+  const nombresColores = Array.isArray(c.coloresHex) && c.coloresHex.length > 0
+    ? c.coloresHex.map(col => col.nombre).join(", ") + " (orientativo)"
+    : (specs.colores || "Según paleta oficial de marca y acabado");
+
   return `
     <div class="detalles-desplegables">
       <div class="detalles-grid">
         <div class="detalle-item"><strong>📺 Pantalla y cuadro:</strong> ${specs.pantalla || "Según acabado / versión"}</div>
         <div class="detalle-item"><strong>📡 Sensores y cámaras:</strong> ${specs.sensores || c.vision360 || "Según acabado / versión"}</div>
-        <div class="detalle-item"><strong>🎨 Colores disponibles:</strong> ${specs.colores || "Según paleta oficial de marca y acabado"}</div>
+        <div class="detalle-item"><strong>🎨 Colores disponibles:</strong> ${nombresColores}</div>
         <div class="detalle-item"><strong>📏 Dimensiones y maletero:</strong> ${specs.dimensiones || c.maleteroTexto}</div>
         <div class="detalle-item"><strong>⚡ Motor y cambio:</strong> ${specs.motor || c.cambio}</div>
         <div class="detalle-item"><strong>❄️ Confort y extras:</strong> ${specs.confort || "Según acabado / versión"}</div>
@@ -374,6 +427,8 @@ function crearTarjetaHTML(c) {
           <div class="precio">${c.precioTexto}</div>
           <div class="hint-desplegar">${abierto ? "▲ Ocultar todas las características" : "▼ Clic aquí para ver todas las características"}</div>
         </div>
+
+        ${renderCirculitosColoresHTML(c)}
 
         <div class="chips">
           <span class="chip">⚙️ ${c.cambio}</span>
@@ -523,13 +578,13 @@ function renderizarComparador() {
   const filas = [
     { label: "Favorito", render: c => `<button class="btn-fav ${esFavorito(c.n) ? "activo" : ""}" onclick="toggleFavorito(${c.n})">${esFavorito(c.n) ? "★ Favorito" : "☆ Marcar"}</button>` },
     { label: "Precio", render: c => `<strong>${c.precioTexto}</strong>` },
+    { label: "Colores", render: c => renderCirculitosColoresHTML(c) || "-" },
     { label: "Maletero", render: c => c.maleteroTexto },
     { label: "Consumo", render: c => c.consumoTexto },
     { label: "Etiqueta DGT", render: c => `<span class="badge">${c.etiqueta}</span>` },
     { label: "Cambio", render: c => c.cambio },
     { label: "Pantalla / Cuadro", render: c => c.specs?.pantalla || "Según acabado / versión" },
     { label: "Sensores / Cámaras", render: c => c.specs?.sensores || c.vision360 || "Según acabado / versión" },
-    { label: "Colores", render: c => c.specs?.colores || "Según paleta oficial" },
     { label: "Pros", render: c => `<div class="pro">✔ ${c.pros || "-"}</div>` },
     { label: "Contras", render: c => `<div class="contra">✘ ${c.contras || "-"}</div>` },
     { label: "Costes extra", render: c => c.costesExtra || "-" },
@@ -725,7 +780,7 @@ function actualizar3D() {
     } else if (coche.url360) {
       contenedor.innerHTML = `
         <div style="height: 420px; background: #171022; color: #f3e8ff; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center;">
-          <p style="margin:0; font-size:15px;">Este modelo tiene vista 3D/360° externa en:</p>
+          <p style="margin:0; font-size:15px;">El visor incrustado no está disponible para <strong>${coche.nombre}</strong>. Puedes abrir su vista 3D/360° externa:</p>
           <a class="btn-link" style="flex:0;" href="${coche.url360}" target="_blank" rel="noopener noreferrer">Abrir vista 3D / 360° de ${coche.nombre} ↗</a>
         </div>
         <div class="pie-3d">
@@ -754,6 +809,7 @@ function actualizar3D() {
   document.getElementById("infoCoche3D").innerHTML = `
     <h3>${coche.nombre}</h3>
     <div class="precio">${coche.precioTexto}</div>
+    ${renderCirculitosColoresHTML(coche)}
     <p><strong>Pantalla y cuadro:</strong> ${coche.specs?.pantalla || "Según acabado / versión"}</p>
     <p><strong>Sensores y cámaras:</strong> ${coche.specs?.sensores || c.vision360 || "Consultar en ficha oficial"}</p>
     <p><strong>Maletero:</strong> ${coche.maleteroTexto}</p>
@@ -761,60 +817,104 @@ function actualizar3D() {
     <p><strong>Cambio:</strong> ${coche.cambio} · <strong>Etiqueta:</strong> ${coche.etiqueta}</p>
     <div class="pros-contras">
       <div class="pro"><strong>✔ Pros:</strong> ${coche.pros}</div>
-      <div class="contra"><strong>✘ Contras:</strong> ${c.contras}</div>
+      <div class="contra"><strong>✘ Contras:</strong> ${coche.contras}</div>
     </div>
     ${enlaceDirectoHtml}
     <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver ficha / web ↗</a>
   `;
 }
 
+// Buzón de peticiones de modelos (no añade coches directamente a la lista principal)
 const modal = document.getElementById("modalAgregar");
+
+function configurarBuzonUI() {
+  const btnAbrir = document.getElementById("btnAbrirModal");
+  if (btnAbrir) btnAbrir.textContent = "📥 Buzón de peticiones de modelos";
+
+  const tituloModal = modal?.querySelector(".modal-header h2");
+  if (tituloModal) tituloModal.textContent = "📥 Buzón de peticiones de modelos";
+
+  const btnSubmit = document.querySelector("#formNuevoCoche button[type='submit']");
+  if (btnSubmit) btnSubmit.textContent = "Enviar petición al buzón";
+
+  const form = document.getElementById("formNuevoCoche");
+  if (form && !document.getElementById("buzonListadoWrap")) {
+    const wrap = document.createElement("div");
+    wrap.id = "buzonListadoWrap";
+    wrap.className = "full";
+    wrap.style.marginTop = "14px";
+    wrap.style.paddingTop = "12px";
+    wrap.style.borderTop = "1px solid var(--borde)";
+    wrap.innerHTML = `<strong style="display:block; margin-bottom:8px;">Peticiones registradas en el buzón:</strong><div id="buzonItems"></div>`;
+    form.appendChild(wrap);
+  }
+  renderizarBuzonPeticiones();
+}
+
+function renderizarBuzonPeticiones() {
+  const cont = document.getElementById("buzonItems");
+  if (!cont) return;
+  if (buzonPeticiones.length === 0) {
+    cont.innerHTML = `<p style="margin:0; font-size:13px; color:var(--suave);">Aún no hay peticiones registradas en el buzón.</p>`;
+    return;
+  }
+  cont.innerHTML = buzonPeticiones.map((p, idx) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; margin-bottom:6px; border-radius:8px; background:var(--box-bg); border:1px solid var(--borde); font-size:13px;">
+      <div>
+        <strong>${p.nombre}</strong>
+        ${p.nota ? ` — <span>${p.nota}</span>` : ""}
+        <div style="font-size:11px; color:var(--suave);">${p.fecha}</div>
+      </div>
+      <button type="button" class="btn-peligro" onclick="borrarPeticionBuzon(${idx})">Quitar</button>
+    </div>
+  `).join("");
+}
+
+function borrarPeticionBuzon(idx) {
+  buzonPeticiones.splice(idx, 1);
+  guardarBuzon();
+  renderizarBuzonPeticiones();
+}
+
 function cerrarModal() { modal.classList.add("oculto"); }
 
-document.getElementById("btnAbrirModal").addEventListener("click", () => modal.classList.remove("oculto"));
+document.getElementById("btnAbrirModal").addEventListener("click", () => {
+  configurarBuzonUI();
+  modal.classList.remove("oculto");
+});
 document.getElementById("btnCerrarModal").addEventListener("click", cerrarModal);
 document.getElementById("btnCancelarModal").addEventListener("click", cerrarModal);
 
 document.getElementById("formNuevoCoche").addEventListener("submit", (e) => {
   e.preventDefault();
-  const precioNumVal = parseFloat(document.getElementById("nuevoPrecioNum").value);
-  const maleteroNumVal = parseFloat(document.getElementById("nuevoMaleteroNum").value) || 0;
-  const consumoNumVal = parseFloat(document.getElementById("nuevoConsumoNum").value);
+  const nombre = document.getElementById("nuevoNombre").value.trim();
+  if (!nombre) return;
 
-  const nuevo = {
-    n: coches.length + 1,
-    nombre: document.getElementById("nuevoNombre").value.trim(),
-    precioNum: Number.isNaN(precioNumVal) ? null : precioNumVal,
-    precioTexto: document.getElementById("nuevoPrecioTexto").value.trim(),
-    maleteroNum: maleteroNumVal,
-    maleteroTexto: `${maleteroNumVal} L`,
-    consumoNum: Number.isNaN(consumoNumVal) ? null : consumoNumVal,
-    consumoTexto: Number.isNaN(consumoNumVal) ? "Consultar ficha" : `${consumoNumVal.toString().replace(".", ",")} L/100 km`,
-    etiqueta: document.getElementById("nuevoEtiqueta").value,
-    cambio: document.getElementById("nuevoCambio").value,
-    usoIdeal: document.getElementById("nuevoUso").value,
+  const detalles = [
+    document.getElementById("nuevoPrecioTexto").value.trim(),
+    document.getElementById("nuevoCostes").value.trim(),
+    document.getElementById("nuevoPros").value.trim(),
+    document.getElementById("nuevoContras").value.trim()
+  ].filter(Boolean).join(" · ");
+
+  buzonPeticiones.unshift({
+    nombre,
     segmento: document.getElementById("nuevoSegmento").value,
-    vision360: "Consultar cámara/sensores en ficha oficial",
-    url360: document.getElementById("nuevoUrl360").value.trim(),
-    imagen: document.getElementById("nuevoImagen").value.trim(),
-    urlOficial: document.getElementById("nuevoUrl").value.trim() || "#",
-    costesExtra: document.getElementById("nuevoCostes").value.trim() || "Consultar condiciones",
-    pros: document.getElementById("nuevoPros").value.trim() || "Añadido manualmente",
-    contras: document.getElementById("nuevoContras").value.trim() || "Sin especificar"
-  };
+    nota: detalles || "Petición de revisión para el comparador",
+    fecha: new Date().toLocaleString("es-ES")
+  });
 
-  coches.push(nuevo);
-  guardarCoches();
+  guardarBuzon();
+  renderizarBuzonPeticiones();
   e.target.reset();
-  cerrarModal();
-  renderizar();
+  alert(`Petición registrada en el buzón para "${nombre}". No se ha modificado la lista principal.`);
 });
 
 document.getElementById("btnExportar").addEventListener("click", async () => {
-  const texto = JSON.stringify(coches, null, 2);
+  const texto = JSON.stringify({ coches, buzonPeticiones }, null, 2);
   try {
     await navigator.clipboard.writeText(texto);
-    alert("Lista copiada al portapapeles. Puedes pegarla en datos.js en GitHub para hacerla permanente.");
+    alert("Lista y buzón copiados al portapapeles.");
   } catch {
     alert("No se pudo copiar automáticamente. Abre la consola del navegador para ver los datos.");
     console.log(texto);
@@ -822,12 +922,13 @@ document.getElementById("btnExportar").addEventListener("click", async () => {
 });
 
 document.getElementById("btnReset").addEventListener("click", () => {
-  if (confirm("¿Seguro que quieres borrar los coches añadidos localmente y volver a la lista inicial?")) {
+  if (confirm("¿Seguro que quieres restaurar la lista inicial de coches?")) {
     localStorage.removeItem(STORAGE_KEY);
     coches = typeof COCHES_INICIALES !== "undefined" ? [...COCHES_INICIALES] : [];
     renderizar();
   }
 });
 
+configurarBuzonUI();
 iniciarTemaGuardado();
 renderizar();
