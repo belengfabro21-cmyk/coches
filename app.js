@@ -1,9 +1,11 @@
-const STORAGE_KEY = "comparador_coches_v12";
+const STORAGE_KEY = "comparador_coches_v13";
 const FAVS_KEY = "comparador_coches_favs_v1";
 const TEMA_KEY = "comparador_coches_tema_v1";
 const PROXIMOS_KEY = "comparador_coches_proximos_v1";
 const BUZON_KEY = "comparador_coches_buzon_v1";
 const IMAGEN_RESPALDO = "";
+
+const MODELOS_ELIMINADOS_REGEX = /(corolla|ev3|rav4|raf\s*4|karoq|cx-?5|cx3w?0|c-?hr|qashqai|cascai|jazz|torres|kgm|juke)/i;
 
 let coches = cargarCoches();
 let favoritos = cargarFavoritos();
@@ -28,9 +30,9 @@ function sincronizarIniciales(listaGuardada) {
   if (typeof COCHES_INICIALES === "undefined" || !Array.isArray(listaGuardada)) {
     return listaGuardada;
   }
-  const sinCorolla = listaGuardada.filter(c => !/corolla/i.test(c.nombre || ""));
+  const filtrada = listaGuardada.filter(c => !MODELOS_ELIMINADOS_REGEX.test(c.nombre || ""));
   const mapaInicial = new Map(COCHES_INICIALES.map(c => [c.n, c]));
-  const combinada = sinCorolla.map(coche => {
+  const combinada = filtrada.map(coche => {
     const inicial = mapaInicial.get(coche.n);
     if (!inicial) return coche;
     return {
@@ -817,7 +819,7 @@ function actualizar3D() {
     <p><strong>Cambio:</strong> ${coche.cambio} · <strong>Etiqueta:</strong> ${coche.etiqueta}</p>
     <div class="pros-contras">
       <div class="pro"><strong>✔ Pros:</strong> ${coche.pros}</div>
-      <div class="contra"><strong>✘ Contras:</strong> ${coche.contras}</div>
+      <div class="contra"><strong>✘ Contras:</strong> ${c.contras}</div>
     </div>
     ${enlaceDirectoHtml}
     <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver ficha / web ↗</a>
