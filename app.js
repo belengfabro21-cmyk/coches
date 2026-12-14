@@ -1,4 +1,4 @@
-const STORAGE_KEY = "comparador_coches_v13";
+const STORAGE_KEY = "comparador_coches_v14";
 const FAVS_KEY = "comparador_coches_favs_v1";
 const TEMA_KEY = "comparador_coches_tema_v1";
 const PROXIMOS_KEY = "comparador_coches_proximos_v1";
