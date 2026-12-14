@@ -22,10 +22,29 @@ const filtrosRapidos = {
   soloFavoritos: false
 };
 
+function sincronizarImagenesIniciales(listaGuardada) {
+  if (typeof COCHES_INICIALES === "undefined" || !Array.isArray(listaGuardada)) {
+    return listaGuardada;
+  }
+  const mapaInicial = new Map(COCHES_INICIALES.map(c => [c.n, c]));
+  return listaGuardada.map(coche => {
+    const inicial = mapaInicial.get(coche.n);
+    if (inicial && (!coche.imagen || coche.imagen.trim() === "") && inicial.imagen) {
+      return { ...coche, imagen: inicial.imagen };
+    }
+    return coche;
+  });
+}
+
 function cargarCoches() {
   try {
     const guardado = localStorage.getItem(STORAGE_KEY);
-    if (guardado) return JSON.parse(guardado);
+    if (guardado) {
+      const parsed = JSON.parse(guardado);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return sincronizarImagenesIniciales(parsed);
+      }
+    }
   } catch (e) {
     console.warn("No se pudo leer localStorage", e);
   }
@@ -291,7 +310,7 @@ function flechaColumna(col) {
 function obtenerUrlEmbed3D(url) {
   if (!url) return "";
   if (url.includes("/embed")) return url;
-  const matchSketchfab = url.match(/sketchfab\.com\/3d-models\/[^/]+-([a-zA-Z0-9]+)$/);
+  const matchSketchfab = url.match(/sketchfab\.com\/3d-models\/[^/?#]*-([a-zA-Z0-9]+)(?:[/?#]|$)/);
   if (matchSketchfab && matchSketchfab[1]) {
     return `https://sketchfab.com/models/${matchSketchfab[1]}/embed`;
   }
@@ -329,8 +348,9 @@ function crearTarjetaHTML(c) {
   const fav = esFavorito(c.n);
   const comp = seleccionadosComparar.includes(c.n);
   const abierto = desplegados.includes(c.n);
-  const imgHtml = c.imagen
-    ? `<img src="${c.imagen}" alt="${c.nombre}" onerror="this.style.display='none'">`
+  const imgSrc = c.imagen || IMAGEN_RESPALDO;
+  const imgHtml = imgSrc
+    ? `<img src="${imgSrc}" alt="${c.nombre}" onerror="this.style.display='none'">`
     : "";
 
   return `
@@ -741,7 +761,7 @@ function actualizar3D() {
     <p><strong>Cambio:</strong> ${coche.cambio} · <strong>Etiqueta:</strong> ${coche.etiqueta}</p>
     <div class="pros-contras">
       <div class="pro"><strong>✔ Pros:</strong> ${coche.pros}</div>
-      <div class="contra"><strong>✘ Contras:</strong> ${coche.contras}</div>
+      <div class="contra"><strong>✘ Contras:</strong> ${c.contras}</div>
     </div>
     ${enlaceDirectoHtml}
     <a class="btn-link" href="${coche.urlOficial}" target="_blank" rel="noopener noreferrer">Ver ficha / web ↗</a>
