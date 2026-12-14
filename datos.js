@@ -18,7 +18,15 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.mitsubishi-motors.es/modelos/asx",
     costesExtra: "Hasta 8 años de garantía según condiciones oficiales; revisar financiación y acabado.",
     pros: "Etiqueta ECO, conectividad con Google integrado según versión y formato manejable de 5 plazas.",
-    contras: "Las versiones más equipadas suben por encima de los 32.000 €."
+    contras: "Las versiones más equipadas suben por encima de los 32.000 €.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f4f5f7" },
+      { nombre: "Gris plata", hex: "#9aa2ad" },
+      { nombre: "Gris grafito", hex: "#4b525c" },
+      { nombre: "Negro", hex: "#1b1d21" },
+      { nombre: "Azul", hex: "#234e8a" },
+      { nombre: "Rojo", hex: "#b8292f" }
+    ]
   },
   {
     n: 2,
@@ -39,7 +47,15 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.nissan.es/vehiculos/nuevos-vehiculos/juke.html",
     costesExtra: "Diferencias entre manual, automático y variante híbrida; consultar garantía Nissan+.",
     pros: "Buen tamaño urbano, opciones gasolina e híbrida y diseño llamativo.",
-    contras: "Plazas traseras y maletero más ajustados según versión."
+    contras: "Plazas traseras y maletero más ajustados según versión.",
+    coloresHex: [
+      { nombre: "Blanco perla", hex: "#f2f3f5" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Gris ceniza", hex: "#686e78" },
+      { nombre: "Rojo magnético", hex: "#a82028" },
+      { nombre: "Azul", hex: "#28589c" },
+      { nombre: "Amarillo / Mostaza", hex: "#d6a024" }
+    ]
   },
   {
     n: 3,
@@ -60,7 +76,15 @@ const COCHES_INICIALES = [
     urlOficial: "https://auto.suzuki.es/modelos/hibrido/suzuki-vitara",
     costesExtra: "Las versiones automáticas o 4x4 AllGrip Select elevan el precio.",
     pros: "Etiqueta ECO, pantalla táctil de 9\" inalámbrica y opción 4x4 AllGrip Select.",
-    contras: "Maletero moderado para viajes largos con 5 ocupantes."
+    contras: "Maletero moderado para viajes largos con 5 ocupantes.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f5f6f8" },
+      { nombre: "Gris plata", hex: "#a4acb6" },
+      { nombre: "Gris oscuro", hex: "#4a5058" },
+      { nombre: "Negro", hex: "#1a1c20" },
+      { nombre: "Azul esfera", hex: "#2b6cb0" },
+      { nombre: "Amarillo", hex: "#d4a82a" }
+    ]
   },
   {
     n: 4,
@@ -77,11 +101,18 @@ const COCHES_INICIALES = [
     segmento: "SUV Familiar",
     vision360: "Cámara trasera panorámica y asistentes de aparcamiento según versión",
     url360: "https://sketchfab.com/3d-models/ssangyong-torres-2023-64ec9054a55540f6bb8be76237e56eb7",
-    imagen: "kgm-torres.jpg",
+    imagen: "kgm-torres_2.jpg",
     urlOficial: "https://noticias.coches.com/kgm-torres-actyon-2026",
     costesExtra: "Revisar diferencias entre variantes térmicas, híbridas y acabados.",
     pros: "Maletero enorme y habitáculo espacioso para 5 personas.",
-    contras: "Dimensiones exteriores amplias en ciudad."
+    contras: "Dimensiones exteriores amplias en ciudad.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f4f5f7" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Gris", hex: "#6e747d" },
+      { nombre: "Verde bosque", hex: "#2f5241" },
+      { nombre: "Azul", hex: "#2b4c7e" }
+    ]
   },
   {
     n: 5,
@@ -102,7 +133,15 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.mazda.es/configurador/MAZDA_CX-30/5WGN/",
     costesExtra: "Consultar condiciones de financiación y diferencias entre acabados.",
     pros: "Buen confort en carretera, acabados sólidos y etiqueta ECO.",
-    contras: "Consumo algo más alto en ciudad pura que un híbrido autorrecargable."
+    contras: "Consumo algo más alto en ciudad pura que un híbrido autorrecargable.",
+    coloresHex: [
+      { nombre: "Rojo Soul Crystal", hex: "#9e1b24" },
+      { nombre: "Gris Machine", hex: "#5a6068" },
+      { nombre: "Blanco ártico", hex: "#f2f3f5" },
+      { nombre: "Negro Jet", hex: "#191a1d" },
+      { nombre: "Azul Deep Crystal", hex: "#1c2d4a" },
+      { nombre: "Platino", hex: "#b8b2a6" }
+    ]
   },
   {
     n: 6,
@@ -123,7 +162,14 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.mitsubishi-motors.es/modelos/grandis",
     costesExtra: "Hasta 8 años de garantía según condiciones oficiales; versiones HEV más caras.",
     pros: "Maletero versátil, 4 modos de conducción y 5 plazas amplias.",
-    contras: "Acabados altos superan los 35.000 €."
+    contras: "Acabados altos superan los 35.000 €.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f4f5f7" },
+      { nombre: "Gris", hex: "#6c727a" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Azul", hex: "#254d84" },
+      { nombre: "Rojo", hex: "#b0262c" }
+    ]
   },
   {
     n: 7,
@@ -140,11 +186,19 @@ const COCHES_INICIALES = [
     segmento: "SUV Compacto",
     vision360: "Sensores y cámara según acabado",
     url360: "https://sketchfab.com/3d-models/suzuki-s-cross-azul-5ea3fad3b61143fa95dfa51cc8a05d3d",
-    imagen: "suzuki-s-cross.jpg",
+    imagen: "suzuki-s-cross_2.jpg",
     urlOficial: "https://auto.suzuki.es/oferta-scross",
     costesExtra: "Acabados altos y automáticos pueden superar los 35.000 €.",
     pros: "Etiqueta ECO, consumo contenido y opción AllGrip Select.",
-    contras: "En acabados superiores se acerca o supera el tope de 35.000 €."
+    contras: "En acabados superiores se acerca o supera el tope de 35.000 €.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f5f6f8" },
+      { nombre: "Plata", hex: "#a6aeb8" },
+      { nombre: "Gris", hex: "#4d535c" },
+      { nombre: "Negro", hex: "#1a1c20" },
+      { nombre: "Azul", hex: "#295b96" },
+      { nombre: "Rojo", hex: "#a8242a" }
+    ]
   },
   {
     n: 8,
@@ -160,36 +214,23 @@ const COCHES_INICIALES = [
     usoIdeal: "Ciudad / Mixto",
     segmento: "SUV Urbano",
     vision360: "Sensores y cámara según acabado",
-    url360: "https://www.turbosquid.com/es/3d-models/2027-toyota-yaris-cross-gr-sport-3d-2584077",
+    url360: "",
     imagen: "toyota-yaris-cross.webp",
     urlOficial: "https://www.toyota.es/coches/yaris-cross",
     costesExtra: "Diferencia entre precio financiado y PVP al contado (28.100 € en promoción).",
     pros: "Consumo muy bajo, automático de serie y etiqueta ECO.",
-    contras: "Maletero moderado y plazas traseras justas para 5 adultos."
+    contras: "Maletero moderado y plazas traseras justas para 5 adultos.",
+    coloresHex: [
+      { nombre: "Blanco Classic", hex: "#f6f7f9" },
+      { nombre: "Verde Everest", hex: "#385746" },
+      { nombre: "Azul Florida", hex: "#2f74a8" },
+      { nombre: "Rojo Emoción", hex: "#b5232a" },
+      { nombre: "Gris", hex: "#686e77" },
+      { nombre: "Negro", hex: "#18191c" }
+    ]
   },
   {
     n: 9,
-    nombre: "Toyota Corolla TS (Familiar)",
-    precioNum: 27450,
-    precioTexto: "Desde 27.450 € (Hybrid 140 / 178; consultar disponibilidad)",
-    maleteroNum: 596,
-    maleteroTexto: "Hasta 596 L (hasta 1.606 L abatido)",
-    consumoNum: 4.6,
-    consumoTexto: "4,5–4,8 L/100 km WLTP combinado",
-    etiqueta: "ECO",
-    cambio: "Automático",
-    usoIdeal: "Familiar / Viajes",
-    segmento: "Familiar / Compacto",
-    vision360: "Cámara y sensores según versión",
-    url360: "",
-    imagen: "toyota-corolla-ts.webp",
-    urlOficial: "https://www.toyota.es/coches/corolla-touring-sports",
-    costesExtra: "Revisar condiciones de financiación y disponibilidad vigente.",
-    pros: "Maletero amplio, consumo muy bajo y cambio automático.",
-    contras: "Postura más baja que un SUV al entrar o salir."
-  },
-  {
-    n: 10,
     nombre: "Honda Jazz Crosstar",
     precioNum: 25150,
     precioTexto: "Desde 25.150 € financiando / 26.850 € contado (e:HEV)",
@@ -207,10 +248,17 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.honda.es/cars/new/jazz-crosstar-advance-hybrid/overview.html",
     costesExtra: "Diferencia entre financiación Honda Options y pago al contado.",
     pros: "Cambio automático, etiqueta ECO y asientos Honda Magic Seats.",
-    contras: "Maletero reducido con las 5 plazas ocupadas."
+    contras: "Maletero reducido con las 5 plazas ocupadas.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f5f6f8" },
+      { nombre: "Azul", hex: "#2b639e" },
+      { nombre: "Gris", hex: "#6b717a" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Marrón / Bronce", hex: "#6e5643" }
+    ]
   },
   {
-    n: 11,
+    n: 10,
     nombre: "Nissan Qashqai",
     precioNum: 25850,
     precioTexto: "Desde 25.850 € financiado / 27.350 € contado (mHEV)",
@@ -228,10 +276,18 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.nissan.es/cf/vehiculos/nuevos-vehiculos/qashqai",
     costesExtra: "e-POWER y acabados superiores elevan el precio de compra.",
     pros: "Buen tamaño familiar, 5 plazas cómodas y pantalla de 12,3\" según acabado.",
-    contras: "El mHEV gasta más en ciudad que el e-POWER."
+    contras: "El mHEV gasta más en ciudad que el e-POWER.",
+    coloresHex: [
+      { nombre: "Blanco perla", hex: "#f2f3f5" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Gris oscuro", hex: "#494f57" },
+      { nombre: "Plata", hex: "#a5adb7" },
+      { nombre: "Azul cerámico", hex: "#4d748a" },
+      { nombre: "Rojo", hex: "#a62228" }
+    ]
   },
   {
-    n: 12,
+    n: 11,
     nombre: "Toyota C-HR",
     precioNum: 29750,
     precioTexto: "Desde 29.750 € (consultar disponibilidad actual)",
@@ -249,10 +305,18 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.toyota.es/coches/toyota-c-hr",
     costesExtra: "Las versiones Plug-in Hybrid o acabados altos superan los 35.000 €.",
     pros: "Etiqueta ECO, cambio automático y diseño marcado.",
-    contras: "Maletero ajustado para viajes con mucho equipaje."
+    contras: "Maletero ajustado para viajes con mucho equipaje.",
+    coloresHex: [
+      { nombre: "Amarillo Nápoles", hex: "#dfb125" },
+      { nombre: "Rojo Persa", hex: "#9e1f26" },
+      { nombre: "Plata Polar", hex: "#b8c0c8" },
+      { nombre: "Blanco", hex: "#f5f6f8" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Gris", hex: "#5a6068" }
+    ]
   },
   {
-    n: 13,
+    n: 12,
     nombre: "Honda HR-V e:HEV",
     precioNum: 30300,
     precioTexto: "Desde 30.300 € (Elegance; PVP 35.360 € / Advance 33.550 €)",
@@ -270,10 +334,17 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.honda.es/cars/new/hr-v-hybrid/overview.html",
     costesExtra: "Acabados superiores (Advance / Advance Style Plus) superan los 35.000 €.",
     pros: "Etiqueta ECO, cambio automático y Honda Magic Seats.",
-    contras: "Maletero pequeño con las 5 plazas operativas."
+    contras: "Maletero pequeño con las 5 plazas operativas.",
+    coloresHex: [
+      { nombre: "Blanco perla", hex: "#f3f4f6" },
+      { nombre: "Gris meteoro", hex: "#5d636c" },
+      { nombre: "Negro cristal", hex: "#18191c" },
+      { nombre: "Rojo", hex: "#a82228" },
+      { nombre: "Azul", hex: "#28588a" }
+    ]
   },
   {
-    n: 14,
+    n: 13,
     nombre: "Mazda CX-5",
     precioNum: 35990,
     precioTexto: "Desde 35.990 € (Prime-Line 2.5L e-SKYACTIV G 141 CV)",
@@ -291,10 +362,17 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.mazda.es/gama/mazda-cx-5/especificaciones-y-comparativa/",
     costesExtra: "Supera ligeramente los 35.000 € de tarifa base indicada.",
     pros: "Maletero muy amplio (583 L) y buen confort familiar.",
-    contras: "Consumo más alto en ciudad (9,2 L baja WLTP) y precio algo por encima del tope."
+    contras: "Consumo más alto en ciudad (9,2 L baja WLTP) y precio algo por encima del tope.",
+    coloresHex: [
+      { nombre: "Rojo Soul Crystal", hex: "#9e1b24" },
+      { nombre: "Gris Machine", hex: "#5a6068" },
+      { nombre: "Blanco Rhodium", hex: "#f2f3f5" },
+      { nombre: "Negro Jet", hex: "#191a1d" },
+      { nombre: "Azul Deep Crystal", hex: "#1c2d4a" }
+    ]
   },
   {
-    n: 15,
+    n: 14,
     nombre: "Renault Symbioz",
     precioNum: 22802,
     precioTexto: "Desde 22.802 € (ECO-G 120 CV; hasta ~31.231 € en Full Hybrid E-Tech)",
@@ -312,10 +390,17 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.renault.es/hibridos/symbioz.html",
     costesExtra: "Revisar diferencias entre bifuel, mild hybrid y full hybrid E-Tech.",
     pros: "Etiqueta ECO, banqueta deslizante y buen espacio para 5 plazas.",
-    contras: "Las variantes híbridas más equipadas suben cerca de los 30.000–31.500 €."
+    contras: "Las variantes híbridas más equipadas suben cerca de los 30.000–31.500 €.",
+    coloresHex: [
+      { nombre: "Azul mercurio", hex: "#56758f" },
+      { nombre: "Blanco nacarado", hex: "#f3f4f6" },
+      { nombre: "Negro brillante", hex: "#18191c" },
+      { nombre: "Gris pizarra", hex: "#4d535c" },
+      { nombre: "Rojo deseo", hex: "#9c1e26" }
+    ]
   },
   {
-    n: 16,
+    n: 15,
     nombre: "Škoda Karoq",
     precioNum: 26160,
     precioTexto: "Desde 26.160 € (consultar configurador oficial)",
@@ -333,6 +418,154 @@ const COCHES_INICIALES = [
     urlOficial: "https://www.skoda.es/quiero-un-skoda/karoq",
     costesExtra: "Cambio DSG, tracción 4x4 o acabados superiores incrementan el precio.",
     pros: "Buen maletero (521 L) y planteamiento práctico de 5 plazas.",
-    contras: "Sin etiqueta ECO en las versiones térmicas habituales."
+    contras: "Sin etiqueta ECO en las versiones térmicas habituales.",
+    coloresHex: [
+      { nombre: "Blanco Luna", hex: "#f4f5f7" },
+      { nombre: "Gris grafito", hex: "#545a63" },
+      { nombre: "Plata brillante", hex: "#a8b0ba" },
+      { nombre: "Negro mágico", hex: "#18191c" },
+      { nombre: "Azul race", hex: "#23579c" },
+      { nombre: "Verde timiano", hex: "#6e8274" }
+    ]
+  },
+  {
+    n: 16,
+    nombre: "Kia Seltos",
+    precioNum: 30916,
+    precioTexto: "Desde ~28.030 € con oferta / 30.916 € acceso (1.6 T-GDi / HEV)",
+    maleteroNum: 536,
+    maleteroTexto: "536 L",
+    consumoNum: 4.9,
+    consumoTexto: "Desde 4,9 L/100 km (HEV) / ~6,6 L (1.6 T-GDi)",
+    etiqueta: "Según versión",
+    cambio: "Manual / Automático",
+    usoIdeal: "Familiar / Viajes",
+    segmento: "SUV Compacto",
+    vision360: "Consultar cámara y sensores según acabado",
+    url360: "https://sketchfab.com/3d-models/kia-seltos-2022-8a5862040602494d8ab94e21251c5d6b",
+    imagen: "kia-seltos.jpg",
+    urlOficial: "https://www.km77.com/coches/kia/seltos/2026/estandar",
+    costesExtra: "Las versiones HEV más equipadas y 4x4 superan los 35.000 €.",
+    pros: "Buen maletero (536 L) y opciones gasolina e híbrida en 5 plazas.",
+    contras: "Las variantes híbridas superiores o 4x4 superan el tope de 35.000 €.",
+    coloresHex: [
+      { nombre: "Blanco Glacier", hex: "#f3f5f7" },
+      { nombre: "Gris Platino", hex: "#7d848e" },
+      { nombre: "Negro Intenso", hex: "#18191c" },
+      { nombre: "Azul Profundo", hex: "#22467a" },
+      { nombre: "Rojo Racing", hex: "#b02228" }
+    ]
+  },
+  {
+    n: 17,
+    nombre: "Honda ZR-V",
+    precioNum: 38050,
+    precioTexto: "Desde 38.050 € en promoción / 44.950 € PVP (2.0 e:HEV)",
+    maleteroNum: 380,
+    maleteroTexto: "Hasta 380 L (según configuración)",
+    consumoNum: 5.8,
+    consumoTexto: "5,8 L/100 km WLTP combinado (e:HEV)",
+    etiqueta: "ECO",
+    cambio: "Automático",
+    usoIdeal: "Mixto / Carretera",
+    segmento: "SUV Compacto",
+    vision360: "Cámara trasera y sensores según versión",
+    url360: "https://sketchfab.com/3d-models/honda-zr-v-db9893a42e0f4695a172beb849d207c8",
+    imagen: "honda-zr-v.jpg",
+    urlOficial: "https://www.honda.es/cars/new/zr-v-hybrid-suv/offers.html",
+    costesExtra: "Supera el límite de 35.000 € incluso con ofertas habituales.",
+    pros: "Etiqueta ECO, cambio automático e:HEV y 5 plazas.",
+    contras: "Precio por encima de 35.000 € y maletero contenido.",
+    coloresHex: [
+      { nombre: "Gris", hex: "#676e78" },
+      { nombre: "Blanco", hex: "#f4f5f7" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Azul", hex: "#28588a" },
+      { nombre: "Rojo", hex: "#a82228" }
+    ]
+  },
+  {
+    n: 18,
+    nombre: "Toyota RAV4",
+    precioNum: 44250,
+    precioTexto: "Desde 44.250 € con promoción (Hybrid 200H automático)",
+    maleteroNum: 580,
+    maleteroTexto: "Amplio maletero familiar (5 plazas)",
+    consumoNum: 5.7,
+    consumoTexto: "Consultar ficha oficial según motorización",
+    etiqueta: "ECO",
+    cambio: "Automático",
+    usoIdeal: "Familiar / Viajes",
+    segmento: "SUV Familiar",
+    vision360: "Cámara y sensores según acabado",
+    url360: "https://sketchfab.com/3d-models/low-poly-people-toyota-rav4-2026-e23483f228004819ae67155bc3bba9ed",
+    imagen: "toyota-rav4.jpg",
+    urlOficial: "https://www.toyota.es/coches/rav4",
+    costesExtra: "Muy por encima del tope de 35.000 €; versiones Plug-in aún más caras.",
+    pros: "Planteamiento familiar de 5 plazas y etiqueta ECO.",
+    contras: "Precio elevado frente al límite de 35.000 €.",
+    coloresHex: [
+      { nombre: "Blanco", hex: "#f5f6f8" },
+      { nombre: "Negro", hex: "#18191c" },
+      { nombre: "Gris", hex: "#5c626b" },
+      { nombre: "Azul", hex: "#25548c" },
+      { nombre: "Rojo", hex: "#ad2228" }
+    ]
+  },
+  {
+    n: 19,
+    nombre: "Kia Niro Híbrido",
+    precioNum: 33458,
+    precioTexto: "Desde ~33.458 € (HEV; consultar promociones)",
+    maleteroNum: 451,
+    maleteroTexto: "451 L",
+    consumoNum: 4.4,
+    consumoTexto: "~4,4–4,7 L/100 km WLTP (HEV)",
+    etiqueta: "ECO",
+    cambio: "Automático",
+    usoIdeal: "Ciudad / Mixto",
+    segmento: "SUV Compacto",
+    vision360: "Cámara trasera y sensores según acabado",
+    url360: "",
+    imagen: "kia-niro.jpeg",
+    urlOficial: "https://www.kia.com/es/modelos/niro/descubrelo/",
+    costesExtra: "Revisar campañas, financiación y acabados.",
+    pros: "Etiqueta ECO, bajo consumo y 5 plazas prácticas.",
+    contras: "Se acerca al tope de 35.000 € según versión.",
+    coloresHex: [
+      { nombre: "Blanco Glacier", hex: "#f3f5f7" },
+      { nombre: "Gris Platino", hex: "#7d848e" },
+      { nombre: "Negro Intenso", hex: "#18191c" },
+      { nombre: "Azul Profundo", hex: "#22467a" },
+      { nombre: "Verde Esmeralda", hex: "#29634e" }
+    ]
+  },
+  {
+    n: 20,
+    nombre: "Kia EV3",
+    precioNum: 31230,
+    precioTexto: "Desde ~31.230 € (100% eléctrico; consultar campañas)",
+    maleteroNum: 460,
+    maleteroTexto: "460 L (+ maletero delantero)",
+    consumoNum: 0,
+    consumoTexto: "100% eléctrico (0 L/100 km gasolina)",
+    etiqueta: "CERO",
+    cambio: "Automático",
+    usoIdeal: "Ciudad / Mixto",
+    segmento: "SUV Urbano",
+    vision360: "Cámara y sensores según acabado",
+    url360: "",
+    imagen: "kia-ev3.jpeg",
+    urlOficial: "https://www.kia.com/es/modelos/ev3/descubrelo/",
+    costesExtra: "Depende de puntos de carga, tarifas eléctricas y ayudas/promociones vigentes.",
+    pros: "Etiqueta CERO, buen maletero para su tamaño y 5 plazas.",
+    contras: "Requiere planificación de carga en viajes largos.",
+    coloresHex: [
+      { nombre: "Negro Intenso", hex: "#18191c" },
+      { nombre: "Blanco Glacier", hex: "#f3f5f7" },
+      { nombre: "Frost Blue", hex: "#79a3b8" },
+      { nombre: "Gris Platino", hex: "#7d848e" },
+      { nombre: "Verde Esmeralda", hex: "#29634e" }
+    ]
   }
 ];
